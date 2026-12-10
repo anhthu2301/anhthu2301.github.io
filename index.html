@@ -9,6 +9,25 @@
       content="Thiệp mời lễ thành hôn của Tuấn Anh và Hồng Thư. Trân trọng kính mời bạn đến chung vui."
     />
     <title>Tuấn Anh &amp; Hồng Thư — Thiệp cưới</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://anhthu2301.github.io/" />
+    <meta property="og:title" content="Tuấn Anh &amp; Hồng Thư — Thiệp cưới" />
+    <meta
+      property="og:description"
+      content="Thiệp mời lễ thành hôn của Tuấn Anh và Hồng Thư. Trân trọng kính mời bạn đến chung vui."
+    />
+    <meta property="og:image" content="https://anhthu2301.github.io/assets/photos/envelope/1.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1067" />
+    <meta property="og:image:height" content="1600" />
+    <meta property="og:image:alt" content="Thiệp cưới Tuấn Anh và Hồng Thư" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tuấn Anh &amp; Hồng Thư — Thiệp cưới" />
+    <meta
+      name="twitter:description"
+      content="Thiệp mời lễ thành hôn của Tuấn Anh và Hồng Thư. Trân trọng kính mời bạn đến chung vui."
+    />
+    <meta name="twitter:image" content="https://anhthu2301.github.io/assets/photos/envelope/1.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -661,6 +680,61 @@
         50% {
           translate: 0 -7px;
         }
+      }
+
+      @keyframes flower-breathe {
+        0%,
+        100% {
+          translate: 0 0;
+          rotate: 0deg;
+        }
+        35% {
+          translate: 0 -5px;
+          rotate: 0.7deg;
+        }
+        70% {
+          translate: 0 3px;
+          rotate: -0.5deg;
+        }
+      }
+
+      .landing-bouquet,
+      .bouquet,
+      .details-bouquet,
+      .reception-bouquet,
+      .schedule-bouquet,
+      .guestbook-bouquet {
+        transform-origin: center;
+        animation: flower-breathe 4.8s ease-in-out infinite;
+        will-change: translate, rotate;
+      }
+
+      .landing-bouquet {
+        animation-delay: -1.2s;
+      }
+
+      .landing-bouquet.right {
+        animation-delay: -2.1s;
+      }
+
+      .bouquet {
+        animation-delay: -0.6s;
+      }
+
+      .details-bouquet {
+        animation-delay: -1.8s;
+      }
+
+      .reception-bouquet {
+        animation-delay: -2.7s;
+      }
+
+      .schedule-bouquet {
+        animation-delay: -3.4s;
+      }
+
+      .guestbook-bouquet {
+        animation-delay: -0.9s;
       }
 
       .envelope-back {
