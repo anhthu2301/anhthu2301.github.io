@@ -1151,7 +1151,8 @@
       .carousel-image {
         display: block;
         width: min(100%, 290px);
-        height: clamp(360px, 53vw, 430px);
+        height: auto;
+        aspect-ratio: 2 / 3;
         object-fit: cover;
         border-radius: 8px;
         backface-visibility: hidden;
@@ -3817,7 +3818,7 @@
         window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
       });
 
-      const photos = Array.from({ length: 27 }, (_, index) => ({
+      const photos = Array.from({ length: 30 }, (_, index) => ({
         src: `assets/photos/wedding/${index + 1}.jpg`,
         alt: `Ảnh cưới Tuấn Anh và Hồng Thư ${index + 1}`,
         caption: "Những khoảnh khắc của chúng mình",
