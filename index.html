@@ -3893,9 +3893,18 @@
         window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
       });
 
-      const photos = Array.from({ length: 30 }, (_, index) => ({
-        src: `assets/photos/wedding/${index + 1}.jpg`,
-        alt: `Ảnh cưới Tuấn Anh và Hồng Thư ${index + 1}`,
+      const beachPhotoNumbers = [1, 2, 3, 4, 5, 6, 7, 8, 32];
+      const studioPhotoNumbers = Array.from({ length: 23 }, (_, index) => index + 9);
+      const photoNumbers = [];
+      for (let gap = 0; gap <= beachPhotoNumbers.length; gap += 1) {
+        const studioStart = Math.floor((gap * studioPhotoNumbers.length) / (beachPhotoNumbers.length + 1));
+        const studioEnd = Math.floor(((gap + 1) * studioPhotoNumbers.length) / (beachPhotoNumbers.length + 1));
+        photoNumbers.push(...studioPhotoNumbers.slice(studioStart, studioEnd));
+        if (gap < beachPhotoNumbers.length) photoNumbers.push(beachPhotoNumbers[gap]);
+      }
+      const photos = photoNumbers.map((photoNumber) => ({
+        src: `assets/photos/wedding/${photoNumber}.jpg`,
+        alt: `Ảnh cưới Tuấn Anh và Hồng Thư ${photoNumber}`,
         caption: "Những khoảnh khắc của chúng mình",
       }));
       let activePhoto = 0;
