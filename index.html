@@ -3927,9 +3927,8 @@
 
       function showPhoto(index) {
         const nextIndex = (index + photos.length) % photos.length;
-        if (carouselSwiper.realIndex === nextIndex) {
-          updatePhotoDetails(nextIndex);
-        } else {
+        updatePhotoDetails(nextIndex);
+        if (carouselSwiper.realIndex !== nextIndex) {
           carouselSwiper.slideToLoop(nextIndex);
         }
       }
@@ -4046,6 +4045,14 @@
       document.getElementById("photo-viewer-previous").addEventListener("click", () => showPhoto(activePhoto - 1));
       document.getElementById("photo-viewer-next").addEventListener("click", () => showPhoto(activePhoto + 1));
       let photoSwipeStart;
+      const resetPhotoViewerImagePosition = () => {
+        photoViewerImage.style.transition = "transform 180ms ease-out, opacity 180ms ease-out";
+        photoViewerImage.style.transform = "translateX(0)";
+        photoViewerImage.style.opacity = "1";
+        window.setTimeout(() => {
+          photoViewerImage.style.transition = "";
+        }, 180);
+      };
       photoViewerImage.addEventListener("pointerdown", (event) => {
         if (event.pointerType === "mouse" || !event.isPrimary) return;
         photoSwipeStart = {
@@ -4053,17 +4060,37 @@
           y: event.clientY,
           pointerId: event.pointerId,
         };
+        photoViewerImage.style.transition = "none";
+        try {
+          photoViewerImage.setPointerCapture(event.pointerId);
+        } catch (_) {}
+      });
+      photoViewerImage.addEventListener("pointermove", (event) => {
+        if (!photoSwipeStart || event.pointerId !== photoSwipeStart.pointerId) return;
+        const deltaX = event.clientX - photoSwipeStart.x;
+        const deltaY = event.clientY - photoSwipeStart.y;
+        if (Math.abs(deltaY) > Math.abs(deltaX) * 1.2) return;
+        photoViewerImage.style.transform = `translateX(${deltaX}px)`;
+        photoViewerImage.style.opacity = String(Math.max(0.72, 1 - Math.abs(deltaX) / 900));
       });
       photoViewerImage.addEventListener("pointerup", (event) => {
         if (!photoSwipeStart || event.pointerId !== photoSwipeStart.pointerId) return;
         const deltaX = event.clientX - photoSwipeStart.x;
         const deltaY = event.clientY - photoSwipeStart.y;
         photoSwipeStart = undefined;
-        if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) return;
+        if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) {
+          resetPhotoViewerImagePosition();
+          return;
+        }
+        photoViewerImage.style.transition = "transform 180ms ease-out, opacity 180ms ease-out";
+        photoViewerImage.style.transform = `translateX(${deltaX < 0 ? -window.innerWidth : window.innerWidth}px)`;
+        photoViewerImage.style.opacity = "0";
         showPhoto(activePhoto + (deltaX < 0 ? 1 : -1));
+        window.setTimeout(resetPhotoViewerImagePosition, 180);
       });
       photoViewerImage.addEventListener("pointercancel", () => {
         photoSwipeStart = undefined;
+        resetPhotoViewerImagePosition();
       });
       let photoTrackpadDeltaX = 0;
       let photoTrackpadResetTimer;
