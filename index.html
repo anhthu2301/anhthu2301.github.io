@@ -4002,6 +4002,10 @@
             enabled: true,
             onlyInViewport: true,
           },
+          mousewheel: {
+            enabled: true,
+            forceToAxis: true,
+          },
           a11y: {
             enabled: true,
             prevSlideMessage: currentLanguage === "en" ? "Previous slide" : "Ảnh trước",
@@ -4022,6 +4026,7 @@
           on: {
             slideChange(swiper) {
               updatePhotoDetails(swiper.realIndex);
+              if (carouselTimer) restartCarouselTimer();
             },
           },
         });
