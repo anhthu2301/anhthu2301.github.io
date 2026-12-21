@@ -4065,6 +4065,32 @@
       photoViewerImage.addEventListener("pointercancel", () => {
         photoSwipeStart = undefined;
       });
+      let photoTrackpadDeltaX = 0;
+      let photoTrackpadResetTimer;
+      let photoTrackpadNavigationLocked = false;
+      photoViewer.addEventListener("wheel", (event) => {
+        if (!photoViewer.open || event.ctrlKey) return;
+        const isHorizontalGesture = Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.15;
+        if (!isHorizontalGesture) return;
+
+        event.preventDefault();
+        if (photoTrackpadNavigationLocked) return;
+
+        photoTrackpadDeltaX += event.deltaX;
+        window.clearTimeout(photoTrackpadResetTimer);
+        photoTrackpadResetTimer = window.setTimeout(() => {
+          photoTrackpadDeltaX = 0;
+        }, 180);
+
+        if (Math.abs(photoTrackpadDeltaX) < 35) return;
+        const direction = photoTrackpadDeltaX > 0 ? 1 : -1;
+        photoTrackpadDeltaX = 0;
+        photoTrackpadNavigationLocked = true;
+        showPhoto(activePhoto + direction);
+        window.setTimeout(() => {
+          photoTrackpadNavigationLocked = false;
+        }, 450);
+      }, { passive: false });
       photoViewer.addEventListener("keydown", (event) => {
         if (event.key === "Escape") closePhotoViewer();
       });
