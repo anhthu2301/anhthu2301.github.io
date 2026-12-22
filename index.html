@@ -34,6 +34,7 @@
       href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600&family=Cormorant+Garamond:wght@400;500;600&family=Dancing+Script:wght@400;500&family=EB+Garamond:wght@400;500;600&family=Lora:wght@400;500;600&family=Playfair+Display:wght@400;500&family=Viaoda+Libre&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css" />
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
     <style>
       :root {
@@ -3315,14 +3316,6 @@
           <div class="carousel-dots" id="carousel-dots" aria-label="Chọn ảnh"></div>
         </div>
       </section>
-      <dialog class="photo-viewer" id="photo-viewer" aria-label="Xem ảnh cưới">
-        <button class="photo-viewer-button photo-viewer-close" id="photo-viewer-close" type="button" aria-label="Đóng ảnh">×</button>
-        <button class="photo-viewer-button photo-viewer-previous" id="photo-viewer-previous" type="button" aria-label="Ảnh trước">‹</button>
-        <img class="photo-viewer-image" id="photo-viewer-image" alt="" />
-        <button class="photo-viewer-button photo-viewer-next" id="photo-viewer-next" type="button" aria-label="Ảnh tiếp theo">›</button>
-        <p class="photo-viewer-caption" id="photo-viewer-caption"></p>
-      </dialog>
-
       <section class="paper-section reception" id="reception">
         <div class="reception-card">
           <h2 class="heading">Thông tin tiệc cưới</h2>
@@ -3580,7 +3573,10 @@
 
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-    <script>
+    <script type="module">
+      import PhotoSwipeLightbox from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe-lightbox.esm.js";
+      import PhotoSwipe from "https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.esm.js";
+
       const weddingDate = new Date("2027-01-23T12:00:00+07:00");
       const countdownDate = new Date("2027-01-23T11:00:00+07:00");
       function updateWeddingCountdown() {
@@ -3895,34 +3891,32 @@
       });
 
       const photoNumbers = Array.from({ length: 30 }, (_, index) => index + 1);
-      const photos = photoNumbers.map((photoNumber) => ({
-        src: `assets/photos/wedding/${String(photoNumber).padStart(2, "0")}.jpg`,
-        alt: `Ảnh cưới Tuấn Anh và Hồng Thư ${photoNumber}`,
-        caption: "Những khoảnh khắc của chúng mình",
-      }));
+      const photos = photoNumbers.map((photoNumber) => {
+        const isSmallPortrait = photoNumber === 8 || photoNumber === 15;
+        const isSlightlyNarrow = photoNumber === 14 || photoNumber === 28;
+        return {
+          src: `assets/photos/wedding/${String(photoNumber).padStart(2, "0")}.jpg`,
+          alt: `Ảnh cưới Tuấn Anh và Hồng Thư ${photoNumber}`,
+          caption: "Những khoảnh khắc của chúng mình",
+          width: isSmallPortrait ? 854 : isSlightlyNarrow ? 1066 : 1067,
+          height: isSmallPortrait ? 1280 : 1600,
+        };
+      });
       let activePhoto = 0;
       const carouselSlides = document.getElementById("carousel-slides");
       const carouselDots = document.getElementById("carousel-dots");
-      const photoViewer = document.getElementById("photo-viewer");
-      const photoViewerImage = document.getElementById("photo-viewer-image");
-      const photoViewerCaption = document.getElementById("photo-viewer-caption");
       let carouselTimer;
       let carouselSwiper;
+      let photoSwipeOpen = false;
 
       function updatePhotoDetails(index) {
         activePhoto = index;
-        const photo = photos[index];
         [...carouselDots.children].forEach((dot, dotIndex) => {
           dot.setAttribute("aria-current", String(dotIndex === index));
         });
         [...carouselSlides.querySelectorAll(".carousel-image")].forEach((image, imageIndex) => {
           image.tabIndex = imageIndex === index ? 0 : -1;
         });
-        if (photoViewer.open) {
-          photoViewerImage.src = photo.src;
-          photoViewerImage.alt = photo.alt;
-          photoViewerCaption.textContent = photo.caption;
-        }
       }
 
       function showPhoto(index) {
@@ -3934,22 +3928,22 @@
       }
 
       function openPhotoViewer() {
-        const photo = photos[activePhoto];
-        photoViewerImage.src = photo.src;
-        photoViewerImage.alt = photo.alt;
-        photoViewerCaption.textContent = photo.caption;
-        photoViewer.showModal();
-        document.getElementById("photo-viewer-close").focus();
-      }
-
-      function closePhotoViewer() {
-        photoViewer.close();
+        photoSwipeOpen = true;
+        photoLightbox.loadAndOpen(
+          activePhoto,
+          photos.map((photo) => ({
+            src: photo.src,
+            width: photo.width,
+            height: photo.height,
+            alt: photo.alt,
+          })),
+        );
       }
 
       function restartCarouselTimer() {
         window.clearInterval(carouselTimer);
         carouselTimer = window.setInterval(() => {
-          if (!document.hidden && !photoViewer.open) carouselSwiper.slideNext();
+          if (!document.hidden && !photoSwipeOpen) carouselSwiper.slideNext();
         }, 3000);
       }
 
@@ -4041,90 +4035,26 @@
         carouselSwiper.slideNext();
         restartCarouselTimer();
       });
-      document.getElementById("photo-viewer-close").addEventListener("click", closePhotoViewer);
-      document.getElementById("photo-viewer-previous").addEventListener("click", () => showPhoto(activePhoto - 1));
-      document.getElementById("photo-viewer-next").addEventListener("click", () => showPhoto(activePhoto + 1));
-      let photoSwipeStart;
-      const resetPhotoViewerImagePosition = () => {
-        photoViewerImage.style.transition = "transform 180ms ease-out, opacity 180ms ease-out";
-        photoViewerImage.style.transform = "translateX(0)";
-        photoViewerImage.style.opacity = "1";
-        window.setTimeout(() => {
-          photoViewerImage.style.transition = "";
-        }, 180);
-      };
-      photoViewerImage.addEventListener("pointerdown", (event) => {
-        if (event.pointerType === "mouse" || !event.isPrimary) return;
-        photoSwipeStart = {
-          x: event.clientX,
-          y: event.clientY,
-          pointerId: event.pointerId,
-        };
-        photoViewerImage.style.transition = "none";
-        try {
-          photoViewerImage.setPointerCapture(event.pointerId);
-        } catch (_) {}
+      const photoLightbox = new PhotoSwipeLightbox({
+        pswpModule: PhotoSwipe,
+        showHideAnimationType: "zoom",
+        closeOnVerticalDrag: true,
+        wheelToZoom: true,
+        padding: { top: 20, bottom: 20, left: 20, right: 20 },
       });
-      photoViewerImage.addEventListener("pointermove", (event) => {
-        if (!photoSwipeStart || event.pointerId !== photoSwipeStart.pointerId) return;
-        const deltaX = event.clientX - photoSwipeStart.x;
-        const deltaY = event.clientY - photoSwipeStart.y;
-        if (Math.abs(deltaY) > Math.abs(deltaX) * 1.2) return;
-        photoViewerImage.style.transform = `translateX(${deltaX}px)`;
-        photoViewerImage.style.opacity = String(Math.max(0.72, 1 - Math.abs(deltaX) / 900));
+      photoLightbox.on("change", () => {
+        if (!photoLightbox.pswp) return;
+        updatePhotoDetails(photoLightbox.pswp.currIndex);
+        showPhoto(photoLightbox.pswp.currIndex);
       });
-      photoViewerImage.addEventListener("pointerup", (event) => {
-        if (!photoSwipeStart || event.pointerId !== photoSwipeStart.pointerId) return;
-        const deltaX = event.clientX - photoSwipeStart.x;
-        const deltaY = event.clientY - photoSwipeStart.y;
-        photoSwipeStart = undefined;
-        if (Math.abs(deltaX) < 48 || Math.abs(deltaX) < Math.abs(deltaY) * 1.2) {
-          resetPhotoViewerImagePosition();
-          return;
-        }
-        photoViewerImage.style.transition = "transform 180ms ease-out, opacity 180ms ease-out";
-        photoViewerImage.style.transform = `translateX(${deltaX < 0 ? -window.innerWidth : window.innerWidth}px)`;
-        photoViewerImage.style.opacity = "0";
-        showPhoto(activePhoto + (deltaX < 0 ? 1 : -1));
-        window.setTimeout(resetPhotoViewerImagePosition, 180);
+      photoLightbox.on("openingAnimationStart", () => {
+        photoSwipeOpen = true;
       });
-      photoViewerImage.addEventListener("pointercancel", () => {
-        photoSwipeStart = undefined;
-        resetPhotoViewerImagePosition();
+      photoLightbox.on("close", () => {
+        photoSwipeOpen = false;
+        restartCarouselTimer();
       });
-      let photoTrackpadDeltaX = 0;
-      let photoTrackpadResetTimer;
-      let photoTrackpadNavigationLocked = false;
-      photoViewer.addEventListener("wheel", (event) => {
-        if (!photoViewer.open || event.ctrlKey) return;
-        const isHorizontalGesture = Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.15;
-        if (!isHorizontalGesture) return;
-
-        event.preventDefault();
-        if (photoTrackpadNavigationLocked) return;
-
-        photoTrackpadDeltaX += event.deltaX;
-        window.clearTimeout(photoTrackpadResetTimer);
-        photoTrackpadResetTimer = window.setTimeout(() => {
-          photoTrackpadDeltaX = 0;
-        }, 180);
-
-        if (Math.abs(photoTrackpadDeltaX) < 35) return;
-        const direction = photoTrackpadDeltaX > 0 ? 1 : -1;
-        photoTrackpadDeltaX = 0;
-        photoTrackpadNavigationLocked = true;
-        showPhoto(activePhoto + direction);
-        window.setTimeout(() => {
-          photoTrackpadNavigationLocked = false;
-        }, 450);
-      }, { passive: false });
-      photoViewer.addEventListener("keydown", (event) => {
-        if (event.key === "Escape") closePhotoViewer();
-      });
-      photoViewer.addEventListener("click", (event) => {
-        if (event.target === photoViewer) closePhotoViewer();
-      });
-      photoViewer.addEventListener("close", restartCarouselTimer);
+      photoLightbox.init();
 
       const fallingHearts = document.getElementById("falling-hearts");
       const heartColors = ["#a8323b", "#ece4d8", "#c9a24a", "#7a1f26"];
