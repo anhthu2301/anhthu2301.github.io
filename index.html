@@ -249,7 +249,7 @@
 
       .cover-countdown {
         display: grid;
-        width: min(100%, 300px);
+        width: min(100%, 330px);
         gap: 5px;
         margin: 0 auto 14px;
         color: var(--wine);
@@ -270,8 +270,8 @@
       .cover-countdown-value {
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 22px;
-        font-weight: 500;
+        font-size: 26px;
+        font-weight: 700;
         font-variant-numeric: tabular-nums;
         line-height: 1;
       }
@@ -279,8 +279,8 @@
       .cover-countdown-label {
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 11px;
-        font-weight: 500;
+        font-size: 13px;
+        font-weight: 700;
         letter-spacing: 0.08em;
       }
 
@@ -604,8 +604,8 @@
         margin: 0;
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 18px;
-        font-weight: 600;
+        font-size: 21px;
+        font-weight: 700;
         letter-spacing: 0.22em;
         text-transform: uppercase;
       }
@@ -912,8 +912,8 @@
         margin: 16px 0 24px;
         color: var(--wine);
         font-family: "Cormorant Garamond", "Times New Roman", serif;
-        font-size: 18px;
-        font-weight: 500;
+        font-size: 21px;
+        font-weight: 700;
         letter-spacing: 0.08em;
         line-height: 1.4;
       }
@@ -1025,8 +1025,9 @@
       }
 
       .invitation-details .heading {
-        color: #f4e6d7;
-        font-size: 32px;
+        color: #fff7ed;
+        font-size: 34px;
+        text-shadow: 0 1px 2px rgba(30, 8, 12, 0.45);
       }
 
       .heading {
@@ -1050,34 +1051,38 @@
 
       .parent-family {
         padding: 0 12px;
-        color: #d7bfae;
+        color: #fff1e3;
         font-family: var(--serif);
-        font-size: 18px;
-        line-height: 1.48;
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.42;
       }
 
       .parent-family strong {
         display: block;
         color: #fff5e9;
-        font-size: 21px;
-        font-weight: 500;
+        font-size: 23px;
+        font-weight: 600;
       }
 
       .parent-family .family-address {
         display: block;
         margin-top: 8px;
-        color: #c9a99a;
+        color: #fff0df;
         font-family: var(--sans);
-        font-size: 10px;
+        font-size: 11px;
+        font-weight: 600;
         letter-spacing: 0.11em;
+        line-height: 1.5;
         text-transform: uppercase;
       }
 
       .invitation-note {
         max-width: 560px;
         margin: 0 auto 18px;
-        color: #ead5c4;
-        font-size: 10px;
+        color: #fff2e5;
+        font-size: 12px;
+        font-weight: 600;
         letter-spacing: 0.19em;
         line-height: 1.9;
         text-transform: uppercase;
@@ -1100,16 +1105,17 @@
 
       .couple-person h3 {
         margin: 0;
-        color: #f5dfc8;
+        color: #fff8ef;
         font-family: var(--serif);
-        font-size: clamp(33px, 5vw, 49px);
-        font-weight: 500;
+        font-size: clamp(36px, 5vw, 52px);
+        font-weight: 600;
       }
 
       .couple-person p {
         margin: 2px 0 0;
-        color: #c9aa9a;
-        font-size: 9px;
+        color: #fff0df;
+        font-size: 11px;
+        font-weight: 700;
         letter-spacing: 0.16em;
         text-transform: uppercase;
       }
@@ -1131,8 +1137,9 @@
 
       .ceremony-title {
         margin: 0 0 18px;
-        color: #ead5c4;
-        font-size: 10px;
+        color: #fff2e5;
+        font-size: 12px;
+        font-weight: 600;
         letter-spacing: 0.17em;
         line-height: 1.8;
         text-transform: uppercase;
@@ -1447,14 +1454,17 @@
       .reception .heading {
         margin-bottom: 20px;
         color: #f4e6d7;
-        font-size: 30px;
+        font-size: 34px;
+        letter-spacing: 0.08em;
+        text-shadow: 0 1px 2px rgba(30, 8, 12, 0.45);
       }
 
       .reception-time {
         margin: 0 0 12px;
-        color: #f3e6d8;
+        color: #fff7ed;
         font-family: var(--serif);
-        font-size: 23px;
+        font-size: 26px;
+        font-weight: 600;
       }
 
       .reception .date-mark {
@@ -1468,21 +1478,28 @@
 
       .reception .date-mark .time,
       .reception .date-mark .month-year {
-        font-size: 12px;
+        color: #fff6ed;
+        font-size: 14px;
         letter-spacing: 0.04em;
       }
 
       .reception .date-mark .time strong,
       .reception .date-mark .month-year strong {
         font-family: var(--serif);
-        font-size: 20px;
+        font-size: 22px;
         font-style: italic;
       }
 
       .reception .date-mark .day-number {
         font-family: var(--serif);
-        font-size: 68px;
+        font-size: 72px;
         font-style: italic;
+      }
+
+      .reception .lunar-date {
+        color: #fff0df;
+        font-size: 17px;
+        font-weight: 600;
       }
 
       .event-hours {
@@ -1495,8 +1512,9 @@
       .event-hour {
         min-width: 100px;
         padding: 8px 15px;
-        color: #d9bdb0;
-        font-size: 10px;
+        color: #fff2e8;
+        font-size: 12px;
+        font-weight: 700;
         letter-spacing: 0.12em;
         text-transform: uppercase;
       }
@@ -1504,10 +1522,10 @@
       .event-hour strong {
         display: block;
         margin-top: 5px;
-        color: #f3e6d8;
+        color: #fffaf4;
         font-family: var(--serif);
-        font-size: 24px;
-        font-weight: 500;
+        font-size: 26px;
+        font-weight: 700;
       }
 
       .calendar {
@@ -1525,19 +1543,20 @@
         margin: 0 0 13px;
         padding-bottom: 10px;
         border-bottom: 1px solid rgba(96, 26, 40, 0.28);
-        color: #8c6266;
+        color: #70333a;
         font-family: var(--script);
-        font-size: 25px;
-        font-weight: 500;
+        font-size: 28px;
+        font-weight: 600;
       }
 
       .calendar-grid {
         display: grid;
         grid-template-columns: repeat(7, 1fr);
         gap: 4px 0;
-        color: #72504a;
+        color: #4f3531;
         font-family: var(--serif);
-        font-size: 13px;
+        font-size: 15px;
+        font-weight: 600;
       }
 
       .calendar-grid span {
@@ -1547,9 +1566,9 @@
       }
 
       .calendar-grid .weekday {
-        color: #9b7770;
-        font-size: 12px;
-        font-weight: 600;
+        color: #79544f;
+        font-size: 13px;
+        font-weight: 700;
       }
 
       .calendar-grid .wedding-day {
@@ -1580,6 +1599,15 @@
         gap: 11px;
       }
 
+      .reception-invitation {
+        margin: 0 0 17px;
+        color: #fff7ed;
+        font-family: var(--serif);
+        font-size: 20px;
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
       .reception .calendar-actions .text-link {
         border: 0;
         border-radius: 24px;
@@ -1587,6 +1615,7 @@
         background: #eee5d8;
         font-family: var(--serif);
         font-size: 12px;
+        font-weight: 700;
         letter-spacing: 0.06em;
         text-decoration: none;
         text-transform: uppercase;
@@ -1606,6 +1635,7 @@
         background: #eee5d8;
         font-family: var(--serif);
         font-size: 12px;
+        font-weight: 700;
         letter-spacing: 0.06em;
       }
 
@@ -2032,7 +2062,7 @@
       .guestbook-card .heading {
         margin-bottom: 25px;
         color: var(--wine);
-        font-size: 27px;
+        font-size: 31px;
         letter-spacing: 0.04em;
       }
 
@@ -2065,7 +2095,7 @@
         color: var(--ink);
         background: rgba(252, 250, 245, 0.76);
         font-family: var(--serif);
-        font-size: 15px;
+        font-size: 18px;
         transition: outline-color 180ms ease, background 180ms ease;
       }
 
@@ -2076,7 +2106,9 @@
 
       .guestbook-form input::placeholder,
       .guestbook-form textarea::placeholder {
-        color: #a98d84;
+        color: #80675f;
+        font-size: 17px;
+        opacity: 1;
       }
 
       .guestbook-form input:focus,
@@ -2103,7 +2135,7 @@
         background: var(--wine);
         cursor: pointer;
         font-family: var(--serif);
-        font-size: 14px;
+        font-size: 16px;
         font-weight: 600;
         white-space: nowrap;
         transition: background 180ms ease, transform 180ms ease;
@@ -2148,10 +2180,10 @@
       }
 
       .wish {
-        padding: 15px 17px 16px;
-        border: 1px solid rgba(96, 26, 40, 0.22);
+        padding: 18px 20px 19px;
+        border: 1px solid rgba(96, 26, 40, 0.32);
         border-radius: 9px;
-        background: rgba(252, 250, 245, 0.82);
+        background: rgba(252, 250, 245, 0.96);
       }
 
       .wish-header {
@@ -2164,23 +2196,23 @@
       .wish strong {
         color: var(--wine);
         font-family: var(--serif);
-        font-size: 18px;
+        font-size: 21px;
         font-weight: 600;
       }
 
       .wish time {
         flex: 0 0 auto;
-        color: #a18379;
+        color: #80645d;
         font-family: var(--serif);
-        font-size: 12px;
+        font-size: 14px;
       }
 
       .wish p {
-        margin: 5px 0 0;
-        color: #694c46;
+        margin: 7px 0 0;
+        color: #533934;
         font-family: var(--serif);
-        font-size: 15px;
-        line-height: 1.7;
+        font-size: 18px;
+        line-height: 1.55;
       }
 
       .wish-delete,
@@ -2239,7 +2271,7 @@
 
       .gift-card .heading {
         color: var(--wine);
-        font-size: 27px;
+        font-size: 31px;
         letter-spacing: 0.04em;
       }
 
@@ -2376,9 +2408,9 @@
 
       .gift-card p {
         margin: 8px 0 0;
-        color: #805d55;
+        color: #69483f;
         font-family: var(--serif);
-        font-size: 15px;
+        font-size: 18px;
         line-height: 1.8;
       }
 
@@ -2396,7 +2428,7 @@
         background: var(--wine);
         cursor: pointer;
         font-family: var(--serif);
-        font-size: 14px;
+        font-size: 16px;
         transition: background 180ms ease, transform 180ms ease;
       }
 
@@ -2587,20 +2619,21 @@
       .closing p {
         margin: 0;
         font-family: var(--serif);
-        font-size: 24px;
+        font-size: 28px;
       }
 
       .closing .closing-names {
         margin-top: 9px;
         color: var(--wine-deep);
-        font-size: 32px;
+        font-size: 38px;
       }
 
       .closing .image-credit {
         margin-top: 20px;
-        color: var(--muted);
+        color: #6d625f;
         font-family: var(--sans);
-        font-size: 10px;
+        font-size: 11px;
+        line-height: 1.55;
       }
 
       .closing .copyright {
@@ -2635,11 +2668,11 @@
         }
 
         .cover-countdown-value {
-          font-size: 20px;
+          font-size: 24px;
         }
 
         .cover-countdown-label {
-          font-size: 10px;
+          font-size: 12px;
         }
 
         .landing-open {
@@ -2723,17 +2756,17 @@
         }
 
         .reception .heading {
-          font-size: 25px;
+          font-size: 27px;
         }
 
         .reception-time {
-          font-size: 20px;
+          font-size: 22px;
         }
 
         .reception .date-mark .time,
         .reception .date-mark .month-year {
           min-width: 66px;
-          font-size: 8px;
+          font-size: 10px;
         }
 
         .reception .date-mark .day-number {
@@ -2743,25 +2776,42 @@
 
         .reception .date-mark .time strong,
         .reception .date-mark .month-year strong {
-          font-size: 18px;
+          font-size: 19px;
         }
 
         .reception .lunar-date {
-          font-size: 13px;
+          font-size: 15px;
+        }
+
+        .event-hour {
+          font-size: 11px;
+        }
+
+        .event-hour strong {
+          font-size: 24px;
         }
 
         .calendar {
           padding: 16px 12px 18px;
         }
 
+        .reception-invitation {
+          margin-bottom: 15px;
+          font-size: 18px;
+        }
+
         .calendar-grid {
-          font-size: 11px;
+          font-size: 13px;
+        }
+
+        .calendar-grid .weekday {
+          font-size: 12px;
         }
 
         .invitation-details .heading {
           max-width: 280px;
           margin: 0 auto;
-          font-size: 26px;
+          font-size: 28px;
         }
 
         .heading {
@@ -2775,11 +2825,20 @@
 
         .parent-family {
           padding: 0 4px;
-          font-size: 15px;
+          font-size: 17px;
         }
 
         .parent-family strong {
-          font-size: 17px;
+          font-size: 19px;
+        }
+
+        .parent-family .family-address {
+          font-size: 10px;
+        }
+
+        .invitation-note,
+        .ceremony-title {
+          font-size: 11px;
         }
 
         .couple-names {
@@ -2793,7 +2852,7 @@
         }
 
         .couple-person h3 {
-          font-size: 39px;
+          font-size: 41px;
         }
 
         .date-mark {
@@ -2883,7 +2942,7 @@
 
         .guestbook-card .heading {
           margin-bottom: 22px;
-          font-size: 24px;
+          font-size: 27px;
         }
 
         .guestbook-bouquet {
@@ -2902,13 +2961,23 @@
           min-height: 42px;
         }
 
+        .guestbook-form input,
+        .guestbook-form textarea {
+          font-size: 17px;
+        }
+
+        .guestbook-form input::placeholder,
+        .guestbook-form textarea::placeholder {
+          font-size: 16px;
+        }
+
         .wishes {
           max-height: 400px;
           padding-right: 6px;
         }
 
         .wish {
-          padding: 13px 12px;
+          padding: 15px 14px;
         }
 
         .wish-header {
@@ -2917,15 +2986,16 @@
         }
 
         .wish strong {
-          font-size: 17px;
+          font-size: 19px;
         }
 
         .wish time {
-          font-size: 10px;
+          font-size: 12px;
         }
 
         .wish p {
-          font-size: 14px;
+          font-size: 16px;
+          line-height: 1.5;
         }
 
         .gift {
@@ -2938,7 +3008,24 @@
         }
 
         .gift-card .heading {
-          font-size: 24px;
+          font-size: 27px;
+        }
+
+        .gift-card p {
+          font-size: 17px;
+        }
+
+        .closing p {
+          font-size: 23px;
+          line-height: 1.35;
+        }
+
+        .closing .closing-names {
+          font-size: 32px;
+        }
+
+        .closing .image-credit {
+          font-size: 11px;
         }
 
         .gift-envelope-trigger {
@@ -3334,6 +3421,7 @@
             <p class="calendar-title">Tháng 1 / 2027</p>
             <div class="calendar-grid" id="calendar-grid" aria-label="Lịch tháng 1 năm 2027"></div>
           </div>
+          <p class="reception-invitation">Trân trọng kính mời bạn đến chung vui</p>
           <div class="calendar-actions">
             <a class="text-link" id="calendar-link" href="#" download="Anh&amp;Thu_Wedding.ics">Thêm vào lịch</a>
             <button class="outline-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
@@ -3655,6 +3743,7 @@
         ["#reception .event-hour:first-child", "Guest arrival<strong>11:00</strong>"],
         ["#reception .event-hour:last-child", "Reception begins<strong>12:00</strong>"],
         [".calendar-title", "January 2027"],
+        [".reception-invitation", "We respectfully invite you to celebrate with us"],
         ["#calendar-link", "Add to calendar"],
         ["#rsvp-open", "RSVP"],
         ["#venue .heading", "Wedding Reception Venue"],
