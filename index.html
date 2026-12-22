@@ -2740,7 +2740,7 @@
         }
 
         .details-bouquet {
-          top: 300px;
+          top: 330px;
           right: -7px;
           width: 84px;
         }
@@ -2819,21 +2819,35 @@
         }
 
         .parents {
-          gap: 12px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          align-items: stretch;
+          gap: 8px;
           margin: 28px auto 34px;
         }
 
         .parent-family {
+          display: flex;
+          min-width: 0;
+          height: 100%;
+          flex-direction: column;
           padding: 0 4px;
-          font-size: 17px;
+          overflow-wrap: anywhere;
+          font-size: 16px;
         }
 
         .parent-family strong {
-          font-size: 19px;
+          font-size: 18px;
+          line-height: 1.35;
         }
 
         .parent-family .family-address {
+          margin-top: auto;
+          padding-top: 8px;
+          min-height: 4.5em;
           font-size: 10px;
+          overflow-wrap: anywhere;
+          letter-spacing: 0.08em;
+          line-height: 1.5;
         }
 
         .invitation-note,
