@@ -2779,22 +2779,33 @@
       }
 
       .share-toggle {
+        display: inline-flex;
+        min-width: 210px;
+        min-height: 46px;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        padding: 0 24px;
         border: 1px solid var(--wine);
         border-radius: 999px;
         color: #fff9f1;
         background: var(--wine);
         font-family: var(--serif);
         cursor: pointer;
-        min-width: 156px;
-        min-height: 42px;
-        padding: 0 22px;
         font-size: 16px;
         font-weight: 600;
         white-space: nowrap;
       }
 
+      .share-toggle svg {
+        width: 18px;
+        height: 18px;
+        flex: 0 0 auto;
+      }
+
       .share-toggle:hover {
         background: var(--wine-deep);
+        box-shadow: 0 5px 16px rgba(96, 26, 40, 0.16);
       }
 
       .share-status {
@@ -3814,7 +3825,15 @@
         <p>Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi!</p>
         <p class="closing-names">Tuấn Anh &amp; Hồng Thư</p>
         <div class="share-wrap">
-          <button class="share-toggle" id="share-toggle" type="button">Chia sẻ</button>
+          <button class="share-toggle" id="share-toggle" type="button">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="6" cy="12" r="3" stroke="currentColor" stroke-width="1.7" />
+              <circle cx="18" cy="19" r="3" stroke="currentColor" stroke-width="1.7" />
+              <path d="m8.7 10.7 6.6-4.1m-6.6 6.7 6.6 4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+            </svg>
+            <span id="share-toggle-label">Chia sẻ thiệp mời</span>
+          </button>
           <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
         </div>
         <p class="image-credit">
@@ -3968,7 +3987,7 @@
         [".gift-account[aria-labelledby=\"gift-bride-name\"] .gift-account-owner", "NGUYỄN HỒNG THƯ"],
         [".gift-qr-download span", "Save QR code"],
         [".closing > p:first-child", "Your presence is an honor to our family!"],
-        ["#share-toggle", "Share"],
+        ["#share-toggle-label", "Share invitation"],
         [".closing .image-credit:not(.copyright)", "Original image of the Meridian Gate: <a href=\"https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Ng%E1%BB%8D_M%C3%B4n),_the_southern_entrance_to_the_Imperial_City,_as_viewed_from_the_flagpole_monument_side_(K%E1%BB%B3_%C4%90%C3%A0i).jpg\" target=\"_blank\" rel=\"noreferrer\">ElonggnolE</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>; adapted as an engraved illustration."],
         [".closing .copyright", "Copyright: chungdoi.com"],
       ];
