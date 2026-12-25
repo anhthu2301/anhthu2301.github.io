@@ -2771,6 +2771,40 @@
         margin-top: 4px;
       }
 
+      .share-wrap {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        margin-top: 18px;
+      }
+
+      .share-toggle {
+        border: 1px solid var(--wine);
+        border-radius: 999px;
+        color: #fff9f1;
+        background: var(--wine);
+        font-family: var(--serif);
+        cursor: pointer;
+        min-width: 156px;
+        min-height: 42px;
+        padding: 0 22px;
+        font-size: 16px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .share-toggle:hover {
+        background: var(--wine-deep);
+      }
+
+      .share-status {
+        min-height: 18px;
+        margin-top: 8px !important;
+        color: var(--wine) !important;
+        font-family: var(--sans) !important;
+        font-size: 12px !important;
+      }
+
       .image-credit a {
         color: inherit;
         text-decoration: underline;
@@ -3779,6 +3813,10 @@
       <footer class="closing">
         <p>Sự hiện diện của bạn là niềm vinh hạnh của gia đình chúng tôi!</p>
         <p class="closing-names">Tuấn Anh &amp; Hồng Thư</p>
+        <div class="share-wrap">
+          <button class="share-toggle" id="share-toggle" type="button">Chia sẻ</button>
+          <p class="share-status" id="share-status" role="status" aria-live="polite"></p>
+        </div>
         <p class="image-credit">
           Ảnh gốc Cổng Ngọ Môn: <a href="https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Ng%E1%BB%8D_M%C3%B4n),_the_southern_entrance_to_the_Imperial_City,_as_viewed_from_the_flagpole_monument_side_(K%E1%BB%B3_%C4%90%C3%A0i).jpg" target="_blank" rel="noreferrer">ElonggnolE</a>,
           <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noreferrer">CC BY-SA 4.0</a>; ảnh đã được chuyển thể thành tranh khắc.
@@ -3930,6 +3968,7 @@
         [".gift-account[aria-labelledby=\"gift-bride-name\"] .gift-account-owner", "NGUYỄN HỒNG THƯ"],
         [".gift-qr-download span", "Save QR code"],
         [".closing > p:first-child", "Your presence is an honor to our family!"],
+        ["#share-toggle", "Share"],
         [".closing .image-credit:not(.copyright)", "Original image of the Meridian Gate: <a href=\"https://commons.wikimedia.org/wiki/File:Meridian_Gate_(Ng%E1%BB%8D_M%C3%B4n),_the_southern_entrance_to_the_Imperial_City,_as_viewed_from_the_flagpole_monument_side_(K%E1%BB%B3_%C4%90%C3%A0i).jpg\" target=\"_blank\" rel=\"noreferrer\">ElonggnolE</a>, <a href=\"https://creativecommons.org/licenses/by-sa/4.0/\" target=\"_blank\" rel=\"noreferrer\">CC BY-SA 4.0</a>; adapted as an engraved illustration."],
         [".closing .copyright", "Copyright: chungdoi.com"],
       ];
@@ -4785,6 +4824,28 @@
       });
       giftDialog.addEventListener("click", (event) => {
         if (event.target === giftDialog) giftDialog.close();
+      });
+
+      const shareToggle = document.getElementById("share-toggle");
+      const shareStatus = document.getElementById("share-status");
+      const shareUrl = window.location.href;
+
+      shareToggle.addEventListener("click", async () => {
+        try {
+          await navigator.clipboard.writeText(shareUrl);
+        } catch (error) {
+          const temporaryInput = document.createElement("textarea");
+          temporaryInput.value = shareUrl;
+          temporaryInput.style.position = "fixed";
+          temporaryInput.style.opacity = "0";
+          document.body.append(temporaryInput);
+          temporaryInput.select();
+          document.execCommand("copy");
+          temporaryInput.remove();
+        }
+        shareStatus.textContent = currentLanguage === "en"
+          ? "Invitation link copied."
+          : "Đã sao chép liên kết thiệp.";
       });
     </script>
   </body>
