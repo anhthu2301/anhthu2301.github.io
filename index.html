@@ -4831,6 +4831,20 @@
       const shareUrl = "https://anhthu2301.github.io";
 
       shareToggle.addEventListener("click", async () => {
+        if (typeof navigator.share === "function") {
+          try {
+            await navigator.share({
+              title: "Thiệp cưới Tuấn Anh & Hồng Thư",
+              text: "Mời bạn xem thiệp cưới của Tuấn Anh & Hồng Thư",
+              url: shareUrl,
+            });
+            return;
+          } catch (error) {
+            if (error.name === "AbortError") return;
+          }
+        }
+
+        shareStatus.textContent = "";
         try {
           await navigator.clipboard.writeText(shareUrl);
         } catch (error) {
