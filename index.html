@@ -750,11 +750,7 @@
       }
 
       .landing-bouquet,
-      .bouquet,
-      .details-bouquet,
-      .reception-bouquet,
-      .schedule-bouquet,
-      .guestbook-bouquet {
+      .bouquet {
         transform-origin: center;
         animation: flower-breathe 4.8s ease-in-out infinite;
         will-change: translate, rotate;
@@ -770,22 +766,6 @@
 
       .bouquet {
         animation-delay: -0.6s;
-      }
-
-      .details-bouquet {
-        animation-delay: -1.8s;
-      }
-
-      .reception-bouquet {
-        animation-delay: -2.7s;
-      }
-
-      .schedule-bouquet {
-        animation-delay: -3.4s;
-      }
-
-      .guestbook-bouquet {
-        animation-delay: -0.9s;
       }
 
       .envelope-back {
@@ -1066,12 +1046,34 @@
       .details-bouquet {
         position: absolute;
         z-index: 2;
-        top: 225px;
-        right: 14px;
-        width: clamp(145px, 20vw, 195px);
+        width: clamp(135px, 15vw, 150px);
         height: auto;
         filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
+      }
+
+      .details-bouquet.top-left {
+        top: -10px;
+        left: -8px;
+        transform: scaleY(-1);
+        transform-origin: center;
+      }
+
+      .details-bouquet.top-right {
+        top: -10px;
+        right: -8px;
+        transform: rotate(180deg);
+        transform-origin: center;
+      }
+
+      .details-bouquet.bottom-left {
+        bottom: -12px;
+        left: -8px;
+      }
+
+      .details-bouquet.bottom-right {
+        right: -8px;
+        bottom: -12px;
       }
 
       .invitation-details .heading {
@@ -1257,8 +1259,12 @@
       }
 
       .album .heading {
-        margin-bottom: 20px;
-        font-size: 20px;
+        margin-bottom: 24px;
+        color: #5a1721;
+        font-size: 28px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
+        text-shadow: 0 1px 1px rgba(68, 24, 28, 0.16);
       }
 
       .carousel {
@@ -1493,12 +1499,34 @@
       .reception-bouquet {
         position: absolute;
         z-index: 2;
-        top: 150px;
-        left: max(14px, calc(50% - 390px));
-        width: clamp(120px, 15vw, 145px);
+        width: clamp(135px, 15vw, 150px);
         height: auto;
         filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
+      }
+
+      .reception-bouquet.top-left {
+        top: -10px;
+        left: -8px;
+        transform: scaleY(-1);
+        transform-origin: center;
+      }
+
+      .reception-bouquet.top-right {
+        top: -10px;
+        right: -8px;
+        transform: rotate(180deg);
+        transform-origin: center;
+      }
+
+      .reception-bouquet.bottom-left {
+        bottom: -12px;
+        left: -8px;
+      }
+
+      .reception-bouquet.bottom-right {
+        right: -8px;
+        bottom: -12px;
       }
 
       .reception .heading {
@@ -2036,13 +2064,35 @@
 
       .schedule-bouquet {
         position: absolute;
-        z-index: 1;
-        top: 34px;
-        right: -53px;
-        width: 160px;
-        height: 390px;
-        object-fit: contain;
+        z-index: 2;
+        width: clamp(135px, 15vw, 150px);
+        height: auto;
+        filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
+      }
+
+      .schedule-bouquet.top-left {
+        top: -10px;
+        left: -8px;
+        transform: scaleY(-1);
+        transform-origin: center;
+      }
+
+      .schedule-bouquet.top-right {
+        top: -10px;
+        right: -8px;
+        transform: rotate(180deg);
+        transform-origin: center;
+      }
+
+      .schedule-bouquet.bottom-left {
+        bottom: -12px;
+        left: -8px;
+      }
+
+      .schedule-bouquet.bottom-right {
+        right: -8px;
+        bottom: -12px;
       }
 
       .timeline {
@@ -2127,13 +2177,14 @@
 
       .guestbook-bouquet {
         position: absolute;
-        bottom: -47px;
-        left: -42px;
-        width: 175px;
-        height: 190px;
-        object-fit: contain;
-        object-position: left bottom;
+        z-index: 2;
+        bottom: -12px;
+        left: -8px;
+        width: clamp(150px, 19vw, 180px);
+        height: auto;
+        filter: drop-shadow(0 8px 10px rgba(37, 14, 16, 0.2));
         pointer-events: none;
+        animation: none;
       }
 
       .guestbook-form {
@@ -2916,9 +2967,27 @@
         }
 
         .details-bouquet {
-          top: 1050px;
-          right: -55px;
-          width: 76px;
+          width: 105px;
+        }
+
+        .details-bouquet.top-left {
+          top: -8px;
+          left: -10px;
+        }
+
+        .details-bouquet.top-right {
+          top: -8px;
+          right: -10px;
+        }
+
+        .details-bouquet.bottom-left {
+          bottom: -8px;
+          left: -10px;
+        }
+
+        .details-bouquet.bottom-right {
+          right: -10px;
+          bottom: -8px;
         }
 
         .reception-card {
@@ -2926,9 +2995,27 @@
         }
 
         .reception-bouquet {
-          top: 135px;
-          left: -8px;
-          width: 82px;
+          width: 105px;
+        }
+
+        .reception-bouquet.top-left {
+          top: -8px;
+          left: -10px;
+        }
+
+        .reception-bouquet.top-right {
+          top: -8px;
+          right: -10px;
+        }
+
+        .reception-bouquet.bottom-left {
+          bottom: -8px;
+          left: -10px;
+        }
+
+        .reception-bouquet.bottom-right {
+          right: -10px;
+          bottom: -8px;
         }
 
         .reception .heading {
@@ -3138,10 +3225,9 @@
         }
 
         .guestbook-bouquet {
-          bottom: -37px;
-          left: -17px;
-          width: 112px;
-          height: 125px;
+          bottom: -8px;
+          left: -10px;
+          width: 105px;
         }
 
         .guestbook-form {
@@ -3276,10 +3362,27 @@
         }
 
         .schedule-bouquet {
-          top: 60px;
-          right: 0;
-          width: 85px;
-          height: 290px;
+          width: 105px;
+        }
+
+        .schedule-bouquet.top-left {
+          top: -8px;
+          left: -10px;
+        }
+
+        .schedule-bouquet.top-right {
+          top: -8px;
+          right: -10px;
+        }
+
+        .schedule-bouquet.bottom-left {
+          bottom: -8px;
+          left: -10px;
+        }
+
+        .schedule-bouquet.bottom-right {
+          right: -10px;
+          bottom: -8px;
         }
 
         .timeline {
@@ -3581,8 +3684,11 @@
             </div>
             <p class="lunar-date">(TỨC NGÀY <span class="lunar-number">16</span> THÁNG <span class="lunar-number">12</span> NĂM BÍNH NGỌ)</p>
           </div>
+          <img class="details-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="details-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="details-bouquet bottom-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="details-bouquet bottom-right" src="assets/rose-br.webp" alt="" aria-hidden="true" />
         </div>
-        <img class="details-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
       </section>
 
       <section class="paper-section album" id="album">
@@ -3619,8 +3725,11 @@
             <a class="text-link" id="calendar-link" href="#" download="Anh&amp;Thu_Wedding.ics">Thêm vào lịch</a>
             <button class="outline-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
           </div>
+          <img class="reception-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="reception-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="reception-bouquet bottom-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="reception-bouquet bottom-right" src="assets/rose-br.webp" alt="" aria-hidden="true" />
         </div>
-        <img class="reception-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
       </section>
 
       <section class="paper-section venue" id="venue">
@@ -3649,7 +3758,10 @@
             <li><time>13:00</time><span class="timeline-marker"></span><p>Cắt bánh &amp; nâng ly</p></li>
             <li><time>14:30</time><span class="timeline-marker"></span><p>Kết thúc tiệc</p></li>
           </ol>
-          <img class="schedule-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet bottom-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
+          <img class="schedule-bouquet bottom-right" src="assets/rose-br.webp" alt="" aria-hidden="true" />
         </div>
       </section>
 
@@ -3664,7 +3776,7 @@
               <button type="submit">Gửi lời chúc</button>
             </div>
           </form>
-          <img class="guestbook-bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
+          <img class="guestbook-bouquet" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
         </div>
         <div class="wishes" id="wishes" aria-label="Lời chúc của khách mời" aria-live="polite">
           <article class="wish" id="guestbook-welcome">
