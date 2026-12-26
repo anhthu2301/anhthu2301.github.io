@@ -2363,15 +2363,13 @@
 
       .gift-card {
         position: relative;
-        width: min(100%, 520px);
+        width: min(100%, 760px);
         margin: 0 auto;
         padding: 34px 28px 32px;
-        border: 1px solid rgba(96, 26, 40, 0.12);
-        border-radius: 12px;
-        background:
-          linear-gradient(rgba(252, 250, 245, 0.93), rgba(252, 250, 245, 0.93)),
-          url("assets/wedding-architecture.webp") center / cover;
-        box-shadow: 0 12px 30px rgba(56, 35, 29, 0.14);
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        box-shadow: none;
       }
 
       .gift-card .heading {
@@ -2513,10 +2511,15 @@
 
       .gift-card p {
         margin: 8px 0 0;
-        color: #69483f;
+        color: #482229;
         font-family: var(--serif);
-        font-size: 18px;
+        font-size: 21px;
+        font-weight: 600;
         line-height: 1.8;
+        white-space: nowrap;
+        text-shadow:
+          0 1px 0 rgba(255, 255, 255, 0.82),
+          0 0 3px rgba(255, 255, 255, 0.72);
       }
 
       .gift-card button {
@@ -2706,6 +2709,16 @@
         gap: 22px;
         width: min(100%, 570px);
         margin: 0 auto;
+      }
+
+      .gift-thanks {
+        margin: 22px 0 0;
+        color: var(--wine);
+        font-family: var(--serif);
+        font-size: 18px;
+        font-weight: 600;
+        line-height: 1.45;
+        text-align: center;
       }
 
       .gift-account {
@@ -3282,7 +3295,7 @@
         }
 
         .gift-card {
-          padding: 29px 18px 26px;
+          padding: 29px 4px 26px;
         }
 
         .gift-card .heading {
@@ -3290,7 +3303,8 @@
         }
 
         .gift-card p {
-          font-size: 17px;
+          font-size: clamp(15px, 4.2vw, 20px);
+          letter-spacing: -0.045em;
         }
 
         .closing p {
@@ -3890,7 +3904,6 @@
           </svg>
           </button>
           <p>Món quà quý giá nhất là sự hiện diện và lời chúc phúc của bạn.</p>
-          <button class="gift-open-button" id="gift-button" type="button" aria-haspopup="dialog">Nhấn để mở</button>
         </div>
       </section>
 
@@ -3930,6 +3943,7 @@
               </a>
             </section>
           </div>
+          <p class="gift-thanks">Vợ chồng Anh&amp;Thư xin cảm ơn rất nhiều ạ 🥰</p>
         </div>
       </dialog>
 
@@ -4091,7 +4105,6 @@
         ["#rsvp-success-close", "Close"],
         [".gift-card .heading", "Wedding Gift"],
         [".gift-card > p", "Your presence and heartfelt wishes are the most precious gifts."],
-        ["#gift-button", "Open"],
         ["#gift-dialog-title", "Wedding Gift"],
         ["#gift-groom-name", "Groom · Lê Tuấn Anh"],
         ["#gift-bride-name", "Bride · Nguyễn Hồng Thư"],
@@ -4941,9 +4954,6 @@
         document.getElementById("gift-dialog-close").focus();
       }
       document.getElementById("gift-envelope-trigger").addEventListener("click", openGiftDialog);
-      document.getElementById("gift-button").addEventListener("click", () => {
-        openGiftDialog();
-      });
       document.getElementById("gift-dialog-close").addEventListener("click", () => {
         giftDialog.close();
       });
