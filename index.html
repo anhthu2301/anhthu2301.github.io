@@ -2418,6 +2418,7 @@
       }
 
       .gift-envelope-trigger {
+        position: relative;
         display: block;
         width: min(100%, 380px);
         margin: 2px auto 0;
@@ -2428,16 +2429,175 @@
         touch-action: manipulation;
       }
 
+      .gift-envelope-trigger::before,
+      .gift-envelope-trigger::after {
+        position: absolute;
+        z-index: 2;
+        width: 8px;
+        height: 16px;
+        border-radius: 2px;
+        content: "";
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .gift-envelope-trigger::before {
+        top: 18%;
+        left: 12%;
+        background: #d9b35f;
+        box-shadow:
+          58px -18px 0 #c34d67,
+          116px 8px 0 #79a99d,
+          224px -28px 0 #d8b34f,
+          278px 20px 0 #bd6a78;
+        transform: rotate(22deg);
+      }
+
+      .gift-envelope-trigger::after {
+        top: 10%;
+        right: 18%;
+        background: #78a9a0;
+        box-shadow:
+          -48px 30px 0 #d7b55c,
+          -86px -8px 0 #bc5369,
+          -225px 24px 0 #d4b68b,
+          -265px -22px 0 #75a69e;
+        transform: rotate(-18deg);
+      }
+
       .gift-envelope-trigger:focus-visible {
         outline: 3px solid rgba(181, 138, 85, 0.72);
         outline-offset: 4px;
       }
 
       .gift-envelopes {
-        display: block;
+        display: none;
         width: 100%;
         height: 294px;
         overflow: visible;
+      }
+
+      .gift-box-image {
+        display: block;
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-height: 294px;
+        margin: 0 auto;
+        object-fit: contain;
+        filter: drop-shadow(0 12px 12px rgba(68, 37, 42, 0.22));
+        transform-origin: 50% 85%;
+        transition: transform 260ms ease, filter 260ms ease;
+      }
+
+      .gift-mini {
+        position: absolute;
+        z-index: 3;
+        width: 62px;
+        height: 80px;
+        opacity: 0;
+        overflow: visible;
+        transform: scale(0.45) translateY(18px) rotate(var(--gift-rotate));
+        pointer-events: none;
+      }
+
+      .gift-mini img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        filter: drop-shadow(0 4px 5px rgba(68, 37, 42, 0.22));
+        border-radius: 0;
+      }
+
+      .gift-mini-1 {
+        top: 28%;
+        left: 1%;
+        --gift-rotate: -12deg;
+        --gift-delay: 0ms;
+      }
+
+      .gift-mini-2 {
+        top: 8%;
+        right: 1%;
+        --gift-rotate: 9deg;
+        --gift-delay: 180ms;
+      }
+
+      .gift-mini-3 {
+        right: 1%;
+        bottom: 18%;
+        --gift-rotate: 14deg;
+        --gift-delay: 360ms;
+      }
+
+      .gift-mini-4 {
+        bottom: 8%;
+        left: 1%;
+        --gift-rotate: -8deg;
+        --gift-delay: 540ms;
+      }
+
+      .gift-envelope-trigger:hover .gift-box-image,
+      .gift-envelope-trigger:focus-visible .gift-box-image,
+      .gift-envelope-trigger:active .gift-box-image {
+        animation: gift-box-hover 1.45s ease-in-out infinite alternate;
+        filter: drop-shadow(0 18px 15px rgba(68, 37, 42, 0.28));
+      }
+
+      .gift-envelope-trigger:hover .gift-mini,
+      .gift-envelope-trigger:focus-visible .gift-mini,
+      .gift-envelope-trigger:active .gift-mini {
+        animation: gift-mini-rise-fade 1.8s ease-in-out var(--gift-delay, 0ms) infinite;
+      }
+
+      .gift-envelope-trigger:hover::before,
+      .gift-envelope-trigger:hover::after,
+      .gift-envelope-trigger:focus-visible::before,
+      .gift-envelope-trigger:focus-visible::after,
+      .gift-envelope-trigger:active::before,
+      .gift-envelope-trigger:active::after {
+        animation: gift-confetti-drift 1.35s ease-in-out infinite alternate;
+        opacity: 0.85;
+      }
+
+      @keyframes gift-box-hover {
+        from {
+          transform: translateY(0) rotate(-1.4deg) scale(1.07);
+        }
+        to {
+          transform: translateY(-10px) rotate(1.8deg) scale(1.1);
+        }
+      }
+
+      @keyframes gift-mini-rise-fade {
+        0% {
+          opacity: 0;
+          transform: scale(0.45) translateY(22px) rotate(var(--gift-rotate));
+        }
+        18% {
+          opacity: 1;
+          transform: scale(0.82) translateY(8px) rotate(var(--gift-rotate));
+        }
+        68% {
+          opacity: 1;
+          transform: scale(1) translateY(-26px) rotate(var(--gift-rotate));
+        }
+        100% {
+          opacity: 0;
+          transform: scale(0.82) translateY(-58px) rotate(var(--gift-rotate));
+        }
+      }
+
+      @keyframes gift-confetti-drift {
+        from {
+          translate: 0 5px;
+          rotate: -8deg;
+        }
+        to {
+          translate: 0 -8px;
+          rotate: 12deg;
+        }
       }
 
       .gift-envelope-trigger:focus-visible .gift-envelope-front,
@@ -2457,6 +2617,23 @@
 
         .gift-envelope-trigger:hover .gift-envelope-back {
           animation: gift-envelope-interact-back 520ms ease-in-out infinite alternate;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .gift-envelope-trigger:hover .gift-box-image,
+        .gift-envelope-trigger:focus-visible .gift-box-image,
+        .gift-envelope-trigger:active .gift-box-image,
+        .gift-envelope-trigger:hover::before,
+        .gift-envelope-trigger:hover::after,
+        .gift-envelope-trigger:focus-visible::before,
+        .gift-envelope-trigger:focus-visible::after,
+        .gift-envelope-trigger:active::before,
+        .gift-envelope-trigger:active::after,
+        .gift-envelope-trigger:hover .gift-mini,
+        .gift-envelope-trigger:focus-visible .gift-mini,
+        .gift-envelope-trigger:active .gift-mini {
+          animation: none;
         }
       }
 
@@ -3885,6 +4062,11 @@
         <div class="gift-card">
           <h2 class="heading">Hộp quà mừng</h2>
           <button class="gift-envelope-trigger" id="gift-envelope-trigger" type="button" aria-label="Mở hộp quà mừng và xem mã QR" aria-haspopup="dialog">
+          <span class="gift-mini gift-mini-1" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.png" alt="" /></span>
+          <span class="gift-mini gift-mini-2" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.png" alt="" /></span>
+          <span class="gift-mini gift-mini-3" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.png" alt="" /></span>
+          <span class="gift-mini gift-mini-4" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.png" alt="" /></span>
+          <img class="gift-box-image" src="assets/photos/gift-box/gift-box.png" alt="Hộp quà mừng" />
           <svg class="gift-envelopes" viewBox="0 0 460 350" aria-hidden="true">
             <defs>
               <linearGradient id="envelope-front-paper" x1="0" y1="0" x2="1" y2="1">
