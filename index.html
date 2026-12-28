@@ -644,8 +644,8 @@
       }
 
       .cover {
-        min-height: 1160px;
-        padding: 65px 30px 80px;
+        min-height: 900px;
+        padding: 20px 30px 20px;
         text-align: center;
       }
 
@@ -662,18 +662,48 @@
 
       .envelope-scene {
         position: relative;
-        width: min(100%, 420px);
-        aspect-ratio: 333 / 384;
+        width: min(100%, 500px);
+        aspect-ratio: 895 / 1120;
         height: auto;
         margin: 35px auto 0;
+      }
+
+      .envelope-back-art,
+      .envelope-front-art,
+      .stamp-art {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        object-fit: fill;
+        pointer-events: none;
+      }
+
+      .envelope-back-art {
+        z-index: 10;
+        inset: 0;
+      }
+
+      .envelope-front-art {
+        z-index: 30;
+        inset: 0;
+      }
+
+      .stamp-art {
+        z-index: 40;
+        top: 53%;
+        left: 50%;
+        width: 22%;
+        height: auto;
+        transform: translateX(-50%);
+        filter: drop-shadow(0 5px 5px rgba(48, 20, 20, 0.28));
       }
 
       .portrait {
         position: absolute;
         z-index: 20;
-        top: 2%;
-        left: 33%;
-        width: 64%;
+        top: 14%;
+        left: 27%;
+        width: 58%;
         aspect-ratio: 221 / 309;
         padding: 7px;
         background: #fffdfa;
@@ -682,11 +712,14 @@
         transform: rotate(12deg);
         transform-origin: center;
         will-change: transform;
+        cursor: pointer;
+        transition: transform 650ms ease;
       }
 
       .portrait.is-raised {
-        z-index: 40;
+        z-index: 50;
         animation-play-state: paused;
+        transform: translateY(-45%) rotate(0deg) scale(1.02);
       }
 
       @keyframes portrait-float {
@@ -711,9 +744,9 @@
       .bouquet {
         position: absolute;
         z-index: 25;
-        top: -12%;
-        left: -2%;
-        width: 42%;
+        top: 1%;
+        left: 12%;
+        width: 32%;
         height: auto;
         filter: drop-shadow(0 7px 8px rgba(55, 23, 29, 0.22));
         pointer-events: none;
@@ -769,6 +802,7 @@
       }
 
       .envelope-back {
+        display: none;
         position: absolute;
         z-index: 10;
         inset: 0;
@@ -801,6 +835,7 @@
       }
 
       .envelope-flap {
+        display: none;
         position: absolute;
         z-index: 15;
         top: 0;
@@ -815,6 +850,7 @@
       }
 
       .envelope-front {
+        display: none;
         position: absolute;
         z-index: 30;
         right: 0;
@@ -912,7 +948,7 @@
         z-index: 7;
         display: grid;
         gap: 0;
-        margin: 58px 0 0;
+        margin: -35px 0 0;
         color: var(--wine-deep);
         font-family: "Viaoda Libre", "The Nautigal", cursive;
         font-size: clamp(48px, 7vw, 58px);
@@ -953,7 +989,7 @@
         flex-wrap: wrap;
         justify-content: center;
         gap: 12px;
-        margin-top: 20px;
+        margin-top: 12px;
       }
 
       .open-button {
@@ -2936,13 +2972,13 @@
         }
 
         .cover {
-          min-height: 1010px;
+          min-height: 840px;
           padding-top: 48px;
-          padding-bottom: 58px;
+          padding-bottom: 24px;
         }
 
         .envelope-scene {
-          width: min(100%, 420px);
+          width: min(100%, 660px);
           margin-top: 28px;
         }
 
@@ -2957,12 +2993,13 @@
         }
 
         .cover-names {
-          margin-top: 32px;
+          margin-top: 18px;
           font-size: clamp(42px, 12vw, 52px);
         }
 
         .cover-actions {
           gap: 8px;
+          margin-top: 8px;
         }
 
         .cover-actions .open-button,
@@ -3638,6 +3675,7 @@
         <p class="save-date">Save the date</p>
         <p class="cover-date">Thứ bảy · 23 tháng 1 · 2027</p>
         <div class="envelope-scene" aria-label="Tấm ảnh cưới được đặt trong phong bì đỏ">
+          <img class="envelope-back-art" src="assets/photos/envelope/envelop-back.webp" alt="" aria-hidden="true" />
           <div class="portrait">
             <img
               src="assets/photos/envelope/1.jpg"
@@ -3645,16 +3683,8 @@
             />
           </div>
           <img class="bouquet" src="assets/wedding-flowers.webp" alt="" aria-hidden="true" />
-          <div class="envelope-back"></div>
-          <div class="envelope-flap"></div>
-          <div class="envelope-front"></div>
-          <div class="wax-seal" aria-hidden="true">
-            <svg class="wax-heart" viewBox="0 0 48 52">
-              <path class="wax-heart-shadow" d="M24 44 7.4 26.6C-1.7 16.8 3.2 5.5 12.4 5.5c5.1 0 9.2 3.1 11.6 8.2 2.3-5.1 6.5-8.2 11.6-8.2 9.2 0 14.1 11.3 5 21.1L24 44Z" />
-              <path class="wax-heart-engraving" d="M24 43 7.4 25.6C-1.7 15.8 3.2 4.5 12.4 4.5c5.1 0 9.2 3.1 11.6 8.2 2.3-5.1 6.5-8.2 11.6-8.2 9.2 0 14.1 11.3 5 21.1L24 43Z" />
-              <path class="wax-heart-highlight" d="M24 40 9.2 24.5C1.7 16.4 5.7 7.5 12.5 7.5c4.1 0 7.3 2.8 9.4 7.4" />
-            </svg>
-          </div>
+          <img class="envelope-front-art" src="assets/photos/envelope/envelop-front.webp" alt="" aria-hidden="true" />
+          <img class="stamp-art" src="assets/photos/envelope/stamp.png" alt="" aria-hidden="true" />
         </div>
         <h1 class="cover-names"><span>Tuấn Anh</span><span class="amp">&amp;</span><span>Hồng Thư</span></h1>
         <div class="cover-actions">
@@ -4012,35 +4042,68 @@
       window.setInterval(updateWeddingCountdown, 1000);
 
       const envelopeScene = document.querySelector(".envelope-scene");
-      const envelopePortrait = envelopeScene.querySelector(".portrait");
-      if (
-        window.gsap &&
-        window.matchMedia("(hover: hover) and (pointer: fine)").matches &&
-        !window.matchMedia("(prefers-reduced-motion: reduce)").matches
-      ) {
-        window.gsap.set(envelopePortrait, { force3D: true });
-        envelopePortrait.addEventListener("pointerenter", (event) => {
-          if (event.pointerType !== "mouse") return;
-          envelopePortrait.classList.add("is-raised");
+      const envelopePortrait = envelopeScene?.querySelector(".portrait");
+      let portraitRaisedByClick = false;
+
+      const raiseEnvelopePortrait = () => {
+        if (!envelopePortrait) return;
+        envelopePortrait.classList.add("is-raised");
+        if (window.gsap) {
+          window.gsap.killTweensOf(envelopePortrait);
           window.gsap.to(envelopePortrait, {
-            yPercent: -65,
+            yPercent: -45,
             rotation: 0,
-            scale: 1.04,
-            duration: 0.85,
+            scale: 1.02,
+            duration: 0.75,
             ease: "power3.out",
             overwrite: "auto",
           });
-        });
-        envelopeScene.addEventListener("pointerleave", () => {
+        }
+      };
+
+      const lowerEnvelopePortrait = () => {
+        if (!envelopePortrait) return;
+        envelopePortrait.classList.remove("is-raised");
+        if (window.gsap) {
+          window.gsap.killTweensOf(envelopePortrait);
           window.gsap.to(envelopePortrait, {
             yPercent: 0,
             rotation: 12,
             scale: 1,
-            duration: 0.7,
+            duration: 0.65,
             ease: "power2.inOut",
             overwrite: "auto",
-            onComplete: () => envelopePortrait.classList.remove("is-raised"),
           });
+        }
+      };
+
+      if (envelopeScene && envelopePortrait) {
+        const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+        envelopePortrait.addEventListener("pointerenter", () => {
+          if (canHover) raiseEnvelopePortrait();
+        });
+        envelopeScene.addEventListener("pointerleave", () => {
+          if (canHover && !portraitRaisedByClick) lowerEnvelopePortrait();
+        });
+        envelopePortrait.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (canHover) {
+            portraitRaisedByClick = !portraitRaisedByClick;
+            if (portraitRaisedByClick) raiseEnvelopePortrait();
+            else lowerEnvelopePortrait();
+          } else if (envelopePortrait.classList.contains("is-raised")) {
+            portraitRaisedByClick = false;
+            lowerEnvelopePortrait();
+          } else {
+            portraitRaisedByClick = true;
+            raiseEnvelopePortrait();
+          }
+        });
+        envelopeScene.addEventListener("click", () => {
+          if (!canHover && envelopePortrait.classList.contains("is-raised")) {
+            portraitRaisedByClick = false;
+            lowerEnvelopePortrait();
+          }
         });
       }
 
