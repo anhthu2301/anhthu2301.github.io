@@ -4661,8 +4661,9 @@
 
       function initializeCarousel() {
         if (carouselSwiper) return;
+        const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
         carouselSwiper = new Swiper("#carousel-swiper", {
-          effect: "coverflow",
+          effect: isTouchDevice ? "slide" : "coverflow",
           centeredSlides: true,
           slidesPerView: 1.4,
           loop: true,
