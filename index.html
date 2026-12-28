@@ -97,6 +97,16 @@
         inset: 0;
       }
 
+      @media (hover: none) and (pointer: coarse) {
+        .invitation-falling-hearts {
+          display: none !important;
+        }
+
+        .landing-heart {
+          will-change: auto;
+        }
+      }
+
       .landing-heart {
         position: absolute;
         top: -30px;
