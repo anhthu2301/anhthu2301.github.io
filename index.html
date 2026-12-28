@@ -97,27 +97,6 @@
         inset: 0;
       }
 
-      @media (hover: none) and (pointer: coarse) {
-        .invitation-falling-hearts {
-          display: none !important;
-        }
-
-        *,
-        *::before,
-        *::after {
-          animation: none !important;
-          transition: none !important;
-        }
-
-        *,
-        *::before,
-        *::after {
-          filter: none !important;
-          backdrop-filter: none !important;
-          will-change: auto !important;
-        }
-      }
-
       .landing-heart {
         position: absolute;
         top: -30px;
@@ -4672,9 +4651,8 @@
 
       function initializeCarousel() {
         if (carouselSwiper) return;
-        const isTouchDevice = window.matchMedia("(hover: none) and (pointer: coarse)").matches;
         carouselSwiper = new Swiper("#carousel-swiper", {
-          effect: isTouchDevice ? "slide" : "coverflow",
+          effect: "coverflow",
           centeredSlides: true,
           slidesPerView: 1.4,
           loop: true,
