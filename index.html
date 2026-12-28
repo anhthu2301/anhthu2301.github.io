@@ -102,8 +102,19 @@
           display: none !important;
         }
 
-        .landing-heart {
-          will-change: auto;
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+
+        *,
+        *::before,
+        *::after {
+          filter: none !important;
+          backdrop-filter: none !important;
+          will-change: auto !important;
         }
       }
 
