@@ -3649,41 +3649,48 @@
           transition-duration: 0.01ms !important;
         }
       }
-      /* Patch: tối ưu GPU/RAM khi pinch-zoom trên iPhone Safari */
-.invitation {
-  background-blend-mode: normal;
-}
+      /* Patch v2: tối ưu GPU/RAM khi pinch-zoom trên iPhone Safari */
+      .invitation {
+        background-blend-mode: normal;
+      }
 
-.landing-heart {
-  will-change: auto;
-}
+      /* Đưa will-change: auto ra ngoài @supports để ghi đè đúng cascade gốc */
+      .landing-heart,
+      .landing-bouquet,
+      .bouquet,
+      .portrait:not(.is-raised) {
+        will-change: auto;
+      }
 
-.invitation-falling-hearts.is-zoom-paused,
-.invitation-falling-hearts.is-zoom-paused .landing-heart {
-  animation-play-state: paused;
-  opacity: 0;
-}
+      /* Giảm số layer compositor khi đang pinch-zoom hoặc mở PhotoSwipe */
+      .invitation-falling-hearts.is-zoom-paused,
+      .invitation-falling-hearts.is-zoom-paused .landing-heart {
+        animation-play-state: paused !important;
+        opacity: 0 !important;
+      }
 
-.portrait {
-  will-change: transform;
-}
+      body.is-zoom-paused #venue-map {
+        visibility: hidden;
+      }
 
-.portrait:not(.is-raised) {
-  will-change: auto;
-}
+      /* Bỏ backdrop-filter trên dialog::backdrop để tránh spike GPU RAM khi zoom */
+      .photo-viewer::backdrop,
+      .gift-dialog::backdrop {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+      }
 
-@supports (-webkit-touch-callout: none) {
-  .photo-viewer::backdrop,
-  .gift-dialog::backdrop {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
-
-  .landing-bouquet,
-  .bouquet {
-    will-change: auto;
-  }
-}
+      /* Cô lập bitmap của các section ngoài khung nhìn */
+      #details,
+      #album,
+      #reception,
+      #venue,
+      #schedule,
+      #guestbook,
+      .gift {
+        content-visibility: auto;
+        contain-intrinsic-size: auto 700px;
+      }
     </style>
   </head>
   <body>
@@ -4738,88 +4745,99 @@
         carouselSwiper.slideNext();
         restartCarouselTimer();
       });
+      const isFinePointer = window.matchMedia("(pointer: fine)").matches;
       const photoLightbox = new PhotoSwipeLightbox({
         pswpModule: PhotoSwipe,
-        showHideAnimationType: "zoom",
+        // Dùng fade trên cảm ứng/iOS Safari để tránh GPU spike khi mở & đóng ảnh
+        showHideAnimationType: isFinePointer ? "zoom" : "fade",
         closeOnVerticalDrag: true,
         wheelToZoom: true,
         padding: { top: 20, bottom: 20, left: 20, right: 20 },
       });
+
       photoLightbox.on("change", () => {
         if (!photoLightbox.pswp) return;
         updatePhotoDetails(photoLightbox.pswp.currIndex);
         showPhoto(photoLightbox.pswp.currIndex);
       });
+
       photoLightbox.on("openingAnimationStart", () => {
         photoSwipeOpen = true;
+        setZoomPaused(true);
       });
+
       photoLightbox.on("close", () => {
         photoSwipeOpen = false;
-        restartCarouselTimer();
+        scheduleZoomResume(150);
       });
+
       photoLightbox.init();
-      // Patch: tạm dừng tim rơi fixed & giảm tải Swiper khi pinch-zoom trên iPhone Safari
-const heartsLayer = document.getElementById("invitation-falling-hearts");
-let zoomPauseTimer = 0;
 
-function setZoomPaused(paused) {
-  if (!heartsLayer) return;
-  heartsLayer.classList.toggle("is-zoom-paused", paused);
-}
+      // Patch v2: tạm dừng tim rơi, carousel timer & ẩn iframe bản đồ khi pinch-zoom
+      const heartsLayer = document.getElementById("invitation-falling-hearts");
+      let zoomPauseTimer = 0;
 
-function scheduleZoomResume(delay = 260) {
-  window.clearTimeout(zoomPauseTimer);
-  zoomPauseTimer = window.setTimeout(() => {
-    if (!photoSwipeOpen) setZoomPaused(false);
-  }, delay);
-}
+      function setZoomPaused(paused) {
+        if (heartsLayer) {
+          heartsLayer.classList.toggle("is-zoom-paused", paused);
+        }
+        document.body.classList.toggle("is-zoom-paused", paused);
 
-document.addEventListener(
-  "touchstart",
-  (event) => {
-    if (event.touches && event.touches.length >= 2) {
-      setZoomPaused(true);
-      window.clearTimeout(zoomPauseTimer);
-    }
-  },
-  { passive: true },
-);
-
-document.addEventListener(
-  "touchend",
-  (event) => {
-    if (!event.touches || event.touches.length < 2) {
-      scheduleZoomResume(300);
-    }
-  },
-  { passive: true },
-);
-
-if (window.visualViewport) {
-  let lastScale = window.visualViewport.scale || 1;
-  window.visualViewport.addEventListener(
-    "resize",
-    () => {
-      const currentScale = window.visualViewport.scale || 1;
-      if (Math.abs(currentScale - lastScale) > 0.03 || currentScale > 1.02) {
-        setZoomPaused(true);
-        scheduleZoomResume(350);
-      } else if (!photoSwipeOpen) {
-        setZoomPaused(false);
+        if (paused) {
+          window.clearInterval(carouselTimer);
+        } else if (!document.hidden && !photoSwipeOpen && carouselSwiper) {
+          restartCarouselTimer();
+        }
       }
-      lastScale = currentScale;
-    },
-    { passive: true },
-  );
-}
 
-photoLightbox.on("openingAnimationStart", () => {
-  setZoomPaused(true);
-});
+      function scheduleZoomResume(delay = 260) {
+        window.clearTimeout(zoomPauseTimer);
+        zoomPauseTimer = window.setTimeout(() => {
+          const currentScale = window.visualViewport ? window.visualViewport.scale || 1 : 1;
+          if (!photoSwipeOpen && currentScale <= 1.02) {
+            setZoomPaused(false);
+          }
+        }, delay);
+      }
 
-photoLightbox.on("close", () => {
-  scheduleZoomResume(150);
-});
+      document.addEventListener(
+        "touchstart",
+        (event) => {
+          if (event.touches && event.touches.length >= 2) {
+            setZoomPaused(true);
+            window.clearTimeout(zoomPauseTimer);
+          }
+        },
+        { passive: true },
+      );
+
+      document.addEventListener(
+        "touchend",
+        (event) => {
+          if (!event.touches || event.touches.length < 2) {
+            scheduleZoomResume(300);
+          }
+        },
+        { passive: true },
+      );
+
+      if (window.visualViewport) {
+        let lastScale = window.visualViewport.scale || 1;
+        window.visualViewport.addEventListener(
+          "resize",
+          () => {
+            const currentScale = window.visualViewport.scale || 1;
+            if (Math.abs(currentScale - lastScale) > 0.03 || currentScale > 1.02) {
+              setZoomPaused(true);
+              scheduleZoomResume(350);
+            } else if (!photoSwipeOpen) {
+              setZoomPaused(false);
+            }
+            lastScale = currentScale;
+          },
+          { passive: true },
+        );
+      }
 
       const fallingHearts = document.getElementById("falling-hearts");
       const heartColors = ["#a8323b", "#ece4d8", "#c9a24a", "#7a1f26"];
