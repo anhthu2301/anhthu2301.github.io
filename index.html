@@ -4999,23 +4999,9 @@
         backgroundMusic.volume = volume / 100;
         musicVolume.value = String(volume);
         musicVolume.style.setProperty("--music-volume-progress", `${volume}%`);
-        try {
-          window.localStorage.setItem("background-music-volume", String(volume));
-        } catch {
-          // Volume still applies when storage is unavailable.
-        }
       }
 
-      let savedMusicVolume = 100;
-      try {
-        const storedVolume = Number(window.localStorage.getItem("background-music-volume"));
-        if (Number.isFinite(storedVolume) && storedVolume >= 0 && storedVolume <= 100) {
-          savedMusicVolume = storedVolume;
-        }
-      } catch {
-        // Use the default volume when storage is unavailable.
-      }
-      setMusicVolume(savedMusicVolume);
+      setMusicVolume(100);
 
       languageToggle.addEventListener("click", () => {
         setLanguage(currentLanguage === "vi" ? "en" : "vi");
