@@ -585,6 +585,10 @@
         direction: rtl;
       }
 
+      .music-volume-range {
+        --music-volume-progress: 100%;
+      }
+
       .music-volume-range::-webkit-slider-runnable-track {
         width: 6px;
         height: 76px;
@@ -5002,7 +5006,7 @@
         }
       }
 
-      let savedMusicVolume = 70;
+      let savedMusicVolume = 100;
       try {
         const storedVolume = Number(window.localStorage.getItem("background-music-volume"));
         if (Number.isFinite(storedVolume) && storedVolume >= 0 && storedVolume <= 100) {
