@@ -2454,8 +2454,7 @@
         line-height: 1.6;
       }
 
-      .wish-delete,
-      .guestbook-owner-toggle {
+      .wish-delete {
         border: 1px solid rgba(96, 26, 40, 0.45);
         border-radius: 999px;
         color: var(--wine);
@@ -2469,15 +2468,8 @@
         padding: 5px 12px;
       }
 
-      .wish-delete:hover,
-      .guestbook-owner-toggle:hover {
+      .wish-delete:hover {
         background: #f1e7dc;
-      }
-
-      .guestbook-owner-toggle {
-        display: block;
-        margin: 18px auto 0;
-        padding: 8px 16px;
       }
 
       .guestbook-status {
@@ -2486,6 +2478,11 @@
         color: var(--wine);
         font-size: 13px;
         text-align: center;
+      }
+
+      .guestbook-form .guestbook-status {
+        margin: 0;
+        grid-column: 1 / -1;
       }
 
       .gift {
@@ -4145,6 +4142,7 @@
               <span class="guestbook-flourish" aria-hidden="true">✧</span>
               <button type="submit">Gửi lời chúc</button>
             </div>
+            <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
           </form>
           <img class="guestbook-bouquet" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
         </div>
@@ -4156,8 +4154,6 @@
             <p>Chúng mình rất mong được đón bạn trong ngày vui đặc biệt này.</p>
           </article>
         </div>
-        <button class="guestbook-owner-toggle" id="guestbook-owner-toggle" type="button">Quản lý sổ lưu bút</button>
-        <p class="guestbook-status" id="guestbook-status" role="status" aria-live="polite"></p>
       </section>
 
       <dialog class="rsvp-dialog" id="rsvp-dialog">
@@ -5248,7 +5244,6 @@
       const guestbookForm = document.getElementById("guestbook-form");
       const guestbookList = document.getElementById("wishes");
       const guestbookStatus = document.getElementById("guestbook-status");
-      const guestbookOwnerToggle = document.getElementById("guestbook-owner-toggle");
       let guestbookAdminToken = "";
       let guestbookCallbackSequence = 0;
 
@@ -5389,41 +5384,7 @@
         });
       }
 
-      guestbookOwnerToggle.addEventListener("click", async () => {
-        if (guestbookAdminToken) {
-          guestbookAdminToken = "";
-          guestbookOwnerToggle.textContent = guestbookText("Quản lý sổ lưu bút", "Manage guestbook");
-          renderGuestbookWishes([]);
-          showGuestbookStatus("Đã thoát chế độ quản lý.", "Owner mode signed out.");
-          return;
-        }
-        const token = window.prompt(guestbookText(
-          "Nhập mã PIN quản trị:",
-          "Enter the guestbook admin PIN:",
-        ));
-        if (!token) return;
-        if (!/^\d{6}$/.test(token)) {
-          showGuestbookStatus("Mã PIN cần có đúng 6 chữ số.", "The PIN must contain exactly 6 digits.");
-          return;
-        }
-        guestbookOwnerToggle.disabled = true;
-        showGuestbookStatus("Đang xác thực...", "Verifying...");
-        try {
-          await requestGuestbookAction("guestbook-auth", { adminToken: token });
-          guestbookAdminToken = token;
-          guestbookOwnerToggle.textContent = guestbookText("Thoát chế độ quản lý", "Exit owner mode");
-          await loadGuestbookWishes();
-          showGuestbookStatus("Đã bật chế độ quản lý.", "Owner mode enabled.");
-        } catch (error) {
-          showGuestbookStatus("Khóa quản trị không hợp lệ hoặc không kết nối được.", "Invalid admin key or connection failed.");
-        } finally {
-          guestbookOwnerToggle.disabled = false;
-        }
-      });
       document.getElementById("language-toggle").addEventListener("click", () => {
-        guestbookOwnerToggle.textContent = guestbookAdminToken
-          ? guestbookText("Thoát chế độ quản lý", "Exit owner mode")
-          : guestbookText("Quản lý sổ lưu bút", "Manage guestbook");
         loadGuestbookWishes().catch(() => {
           showGuestbookStatus("Chưa tải được lời chúc. Vui lòng tải lại trang.", "Could not load wishes. Please reload the page.");
         });
