@@ -2427,9 +2427,6 @@
         background: transparent;
         cursor: pointer;
         touch-action: manipulation;
-        -webkit-touch-callout: none;
-        -webkit-user-select: none;
-        user-select: none;
       }
 
       .gift-envelope-trigger::before,
@@ -2491,10 +2488,6 @@
         filter: drop-shadow(0 12px 12px rgba(68, 37, 42, 0.22));
         transform-origin: 50% 85%;
         transition: transform 260ms ease, filter 260ms ease;
-        -webkit-touch-callout: none;
-        -webkit-user-drag: none;
-        -webkit-user-select: none;
-        user-select: none;
       }
 
       .gift-mini {
@@ -2676,13 +2669,6 @@
       }
 
       @media (hover: none), (pointer: coarse) {
-        .gift-envelope-trigger:active .gift-box-image,
-        .gift-envelope-trigger:active .gift-mini,
-        .gift-envelope-trigger:active::before,
-        .gift-envelope-trigger:active::after {
-          animation: none;
-        }
-
         .gift-envelope-trigger .gift-envelope-front {
           animation: gift-envelope-mobile-pulse 1.8s ease-in-out infinite alternate;
         }
@@ -5331,9 +5317,6 @@
         document.getElementById("gift-dialog-close").focus();
       }
       document.getElementById("gift-envelope-trigger").addEventListener("click", openGiftDialog);
-      document.getElementById("gift-envelope-trigger").addEventListener("contextmenu", (event) => {
-        event.preventDefault();
-      });
       document.getElementById("gift-dialog-close").addEventListener("click", () => {
         giftDialog.close();
       });
