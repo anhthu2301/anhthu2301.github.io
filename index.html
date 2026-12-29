@@ -2427,6 +2427,9 @@
         background: transparent;
         cursor: pointer;
         touch-action: manipulation;
+        -webkit-touch-callout: none;
+        -webkit-user-select: none;
+        user-select: none;
       }
 
       .gift-envelope-trigger::before,
@@ -2488,6 +2491,10 @@
         filter: drop-shadow(0 12px 12px rgba(68, 37, 42, 0.22));
         transform-origin: 50% 85%;
         transition: transform 260ms ease, filter 260ms ease;
+        -webkit-touch-callout: none;
+        -webkit-user-drag: none;
+        -webkit-user-select: none;
+        user-select: none;
       }
 
       .gift-mini {
@@ -2669,6 +2676,13 @@
       }
 
       @media (hover: none), (pointer: coarse) {
+        .gift-envelope-trigger:active .gift-box-image,
+        .gift-envelope-trigger:active .gift-mini,
+        .gift-envelope-trigger:active::before,
+        .gift-envelope-trigger:active::after {
+          animation: none;
+        }
+
         .gift-envelope-trigger .gift-envelope-front {
           animation: gift-envelope-mobile-pulse 1.8s ease-in-out infinite alternate;
         }
@@ -4108,7 +4122,7 @@
           <span class="gift-mini gift-mini-2" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.webp" alt="" /></span>
           <span class="gift-mini gift-mini-3" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.webp" alt="" /></span>
           <span class="gift-mini gift-mini-4" aria-hidden="true"><img src="assets/photos/gift-box/gift-box.webp" alt="" /></span>
-          <img class="gift-box-image" src="assets/photos/gift-box/gift-box.webp" alt="Hộp quà mừng" />
+          <img class="gift-box-image" src="assets/photos/gift-box/gift-box.webp" alt="Hộp quà mừng" draggable="false" />
           <svg class="gift-envelopes" viewBox="0 0 460 350" aria-hidden="true">
             <defs>
               <linearGradient id="envelope-front-paper" x1="0" y1="0" x2="1" y2="1">
@@ -5317,6 +5331,9 @@
         document.getElementById("gift-dialog-close").focus();
       }
       document.getElementById("gift-envelope-trigger").addEventListener("click", openGiftDialog);
+      document.getElementById("gift-envelope-trigger").addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+      });
       document.getElementById("gift-dialog-close").addEventListener("click", () => {
         giftDialog.close();
       });
