@@ -2427,6 +2427,15 @@
         background: transparent;
         cursor: pointer;
         touch-action: manipulation;
+        -webkit-touch-callout: none;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+      }
+
+      .gift-envelope-trigger img {
+        pointer-events: none;
+        -webkit-user-drag: none;
       }
 
       .gift-envelope-trigger::before,
@@ -5316,7 +5325,11 @@
         giftDialog.showModal();
         document.getElementById("gift-dialog-close").focus();
       }
-      document.getElementById("gift-envelope-trigger").addEventListener("click", openGiftDialog);
+      const giftEnvelopeTrigger = document.getElementById("gift-envelope-trigger");
+      giftEnvelopeTrigger.addEventListener("contextmenu", (event) => {
+        event.preventDefault();
+      });
+      giftEnvelopeTrigger.addEventListener("click", openGiftDialog);
       document.getElementById("gift-dialog-close").addEventListener("click", () => {
         giftDialog.close();
       });
