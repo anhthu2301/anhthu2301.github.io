@@ -1120,18 +1120,54 @@
       }
 
       .scroll-cue {
+        position: fixed;
+        z-index: 45;
+        top: 50%;
         display: inline-flex;
-        width: 21px;
-        min-height: 43px;
+        width: 26px;
+        min-height: 55px;
         align-items: center;
         justify-content: center;
         color: var(--wine);
         text-decoration: none;
+        transform: translateY(-50%);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition: opacity 180ms ease, visibility 180ms ease;
+      }
+
+      .scroll-cue-up {
+        transform: translateY(calc(-100% - 1px));
+      }
+
+      .scroll-cue-down {
+        transform: translateY(1px);
+      }
+
+      body.invitation-open .scroll-cue {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      body.invitation-open:not(.scrolled-away-from-cover) .scroll-cue-up {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      .scroll-cue-left {
+        left: calc(18px + env(safe-area-inset-left));
+      }
+
+      .scroll-cue-right {
+        right: calc(18px + env(safe-area-inset-right));
       }
 
       .scroll-cue svg {
-        width: 21px;
-        height: 43px;
+        width: 26px;
+        height: 55px;
         overflow: visible;
       }
 
@@ -1140,7 +1176,7 @@
         stroke: currentColor;
         stroke-linecap: round;
         stroke-linejoin: round;
-        stroke-width: 2.2;
+        stroke-width: 2.8;
         animation: scroll-cue-pulse 1.8s ease-in-out infinite;
       }
 
@@ -1160,6 +1196,16 @@
         50% {
           opacity: 1;
           transform: translateY(3px);
+        }
+      }
+
+      @media (min-width: 901px) {
+        .scroll-cue-left {
+          left: calc(50% - 432px);
+        }
+
+        .scroll-cue-right {
+          right: calc(50% - 432px);
         }
       }
 
@@ -3358,11 +3404,11 @@
         }
 
         .scroll-cue {
-          width: 16px;
+          width: 20px;
         }
 
         .scroll-cue svg {
-          width: 16px;
+          width: 20px;
         }
 
         .cover-actions .open-button,
@@ -4092,22 +4138,8 @@
         </div>
         <h1 class="cover-names"><span>Tuấn Anh</span><span class="amp">&amp;</span><span>Hồng Thư</span></h1>
         <div class="cover-actions">
-          <a class="scroll-cue" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
-            <svg viewBox="0 0 18 43" aria-hidden="true">
-              <path d="m4 5 5 5 5-5" />
-              <path d="m4 17 5 5 5-5" />
-              <path d="m4 29 5 5 5-5" />
-            </svg>
-          </a>
           <button class="open-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
           <a class="cover-album-link" id="cover-wishes" href="#guestbook-entry">VIẾT LỜI CHÚC</a>
-          <a class="scroll-cue" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
-            <svg viewBox="0 0 18 43" aria-hidden="true">
-              <path d="m4 5 5 5 5-5" />
-              <path d="m4 17 5 5 5-5" />
-              <path d="m4 29 5 5 5-5" />
-            </svg>
-          </a>
         </div>
       </header>
 
@@ -4423,6 +4455,30 @@
         <p class="image-credit copyright">Bản quyền thuộc: chungdoi.com</p>
       </footer>
     </main>
+    <a class="scroll-cue scroll-cue-up scroll-cue-left" href="#cover" aria-label="Cuộn lên đầu trang">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 17 5-4 5 4" />
+        <path d="m4 24 5-4 5 4" />
+      </svg>
+    </a>
+    <a class="scroll-cue scroll-cue-down scroll-cue-left" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 4 5 4 5-4" />
+        <path d="m4 11 5 4 5-4" />
+      </svg>
+    </a>
+    <a class="scroll-cue scroll-cue-up scroll-cue-right" href="#cover" aria-label="Cuộn lên đầu trang">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 17 5-4 5 4" />
+        <path d="m4 24 5-4 5 4" />
+      </svg>
+    </a>
+    <a class="scroll-cue scroll-cue-down scroll-cue-right" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
+      <svg viewBox="0 0 18 28" aria-hidden="true">
+        <path d="m4 4 5 4 5-4" />
+        <path d="m4 11 5 4 5-4" />
+      </svg>
+    </a>
 
     <audio id="background-music" src="assets/music/song.mp3" loop preload="none"></audio>
     <button
@@ -5246,6 +5302,7 @@
           fallingHearts.querySelectorAll(".landing-heart-burst").forEach((heart) => heart.remove());
           landingScreen.querySelectorAll(".landing-flower-echo").forEach((flower) => flower.remove());
           invitation.hidden = false;
+          document.body.classList.add("invitation-open");
           document.getElementById("invitation-falling-hearts").hidden = false;
           invitation.classList.add("is-visible");
           initializeCarousel();
@@ -5292,6 +5349,24 @@
         entry.scrollIntoView({ behavior: "instant", block: "start" });
         nameInput.focus({ preventScroll: true });
       });
+      document.querySelectorAll(".scroll-cue").forEach((cue) => {
+        cue.addEventListener("click", (event) => {
+          event.preventDefault();
+          if (cue.classList.contains("scroll-cue-up")) {
+            document.getElementById("cover").scrollIntoView({ behavior: "smooth", block: "start" });
+            return;
+          }
+
+          const sections = [...document.querySelectorAll(".invitation > .paper-section")];
+          const currentPosition = window.scrollY + window.innerHeight * 0.35;
+          const nextSection = sections.find((section) => section.offsetTop > currentPosition);
+          (nextSection || sections[sections.length - 1]).scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+      window.addEventListener("scroll", () => {
+        document.body.classList.toggle("scrolled-away-from-cover", window.scrollY > 80);
+      }, { passive: true });
+      document.body.classList.toggle("scrolled-away-from-cover", window.scrollY > 80);
       document.getElementById("rsvp-cancel").addEventListener("click", () => {
         rsvpDialog.close();
       });
