@@ -629,32 +629,11 @@
 
       @media (max-width: 700px) {
         .music-volume-controls {
-          width: 46px;
-          min-height: 76px;
+          display: none;
         }
 
         .music-volume-range {
-          width: 28px;
-          height: 76px;
-          writing-mode: vertical-lr;
-          direction: rtl;
-        }
-
-        .music-volume-range::-webkit-slider-runnable-track {
-          width: 6px;
-          height: 76px;
-          background: linear-gradient(to top, #fff 0 var(--music-volume-progress, 70%), transparent var(--music-volume-progress, 70%) 100%);
-        }
-
-        .music-volume-range::-webkit-slider-thumb {
-          margin-top: 0;
-          margin-left: -4px;
-        }
-
-        .music-volume-range::-moz-range-track {
-          width: 6px;
-          height: 76px;
-          background: linear-gradient(to top, #fff 0 var(--music-volume-progress, 70%), transparent var(--music-volume-progress, 70%) 100%);
+          display: none;
         }
       }
 
@@ -1155,6 +1134,22 @@
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
+      }
+
+      body.at-page-end .scroll-cue-down {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+
+      body.at-page-end .scroll-cue-down {
+        display: none;
+      }
+
+      @media (max-width: 700px) {
+        body.at-page-end .scroll-cue-down {
+          display: none;
+        }
       }
 
       .scroll-cue-left {
@@ -5307,6 +5302,7 @@
           invitation.classList.add("is-visible");
           initializeCarousel();
           window.scrollTo({ top: 0, behavior: "instant" });
+          updateScrollCueVisibility();
         }, transitionDuration);
       });
 
@@ -5361,12 +5357,36 @@
           const currentPosition = window.scrollY + window.innerHeight * 0.35;
           const nextSection = sections.find((section) => section.offsetTop > currentPosition);
           (nextSection || sections[sections.length - 1]).scrollIntoView({ behavior: "smooth", block: "start" });
+          window.setTimeout(updateScrollCueVisibility, 350);
+          window.setTimeout(updateScrollCueVisibility, 900);
         });
       });
       window.addEventListener("scroll", () => {
         document.body.classList.toggle("scrolled-away-from-cover", window.scrollY > 80);
+        const shareSection = document.querySelector(".closing");
+        const atPageEnd = shareSection
+          ? shareSection.getBoundingClientRect().top <= window.innerHeight * 0.75
+          : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+        document.body.classList.toggle("at-page-end", atPageEnd);
       }, { passive: true });
-      document.body.classList.toggle("scrolled-away-from-cover", window.scrollY > 80);
+      window.addEventListener("scrollend", () => {
+        const shareSection = document.querySelector(".closing");
+        const atPageEnd = shareSection
+          ? shareSection.getBoundingClientRect().top <= window.innerHeight * 0.75
+          : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+        document.body.classList.toggle("at-page-end", atPageEnd);
+      });
+      const updateScrollCueVisibility = () => {
+        document.body.classList.toggle("scrolled-away-from-cover", window.scrollY > 80);
+        const shareSection = document.querySelector(".closing");
+        const atPageEnd = shareSection
+          ? shareSection.getBoundingClientRect().top <= window.innerHeight * 0.75
+          : window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+        document.body.classList.toggle("at-page-end", atPageEnd);
+      };
+      updateScrollCueVisibility();
+      window.addEventListener("resize", updateScrollCueVisibility);
+      window.addEventListener("load", updateScrollCueVisibility);
       document.getElementById("rsvp-cancel").addEventListener("click", () => {
         rsvpDialog.close();
       });
