@@ -356,7 +356,7 @@
         margin: 0;
         color: #fff;
         font-family: var(--sans);
-        font-size: 18px;
+        font-size: 22px;
         font-weight: 500;
       }
 
@@ -1078,6 +1078,19 @@
         line-height: 1;
         opacity: 0.2;
         transform: translate(-50%, -50%);
+      }
+
+      .cover-invite {
+        position: relative;
+        z-index: 7;
+        margin: 18px 0 0;
+        color: var(--wine);
+        font-family: "Cormorant Garamond", "Times New Roman", serif;
+        font-size: 18px;
+        font-style: normal;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 1.4;
       }
 
       .cover-date {
@@ -4135,9 +4148,10 @@
           <img class="stamp-art" src="assets/photos/envelope/stamp.png" alt="" aria-hidden="true" />
         </div>
         <h1 class="cover-names"><span>Tuấn Anh</span><span class="amp">&amp;</span><span>Hồng Thư</span></h1>
+        <p class="cover-invite">TRÂN TRỌNG KÍNH MỜI</p>
         <div class="cover-actions">
           <button class="open-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
-          <a class="cover-album-link" id="cover-wishes" href="#guestbook-entry">VIẾT LỜI CHÚC</a>
+          <a class="cover-album-link" id="cover-wishes" href="#guestbook-entry">GỬI LỜI CHÚC</a>
         </div>
       </header>
 
@@ -4263,8 +4277,8 @@
         <div class="guestbook-card" id="guestbook-entry">
           <h2 class="heading">Sổ lưu bút</h2>
           <form class="guestbook-form" id="guestbook-form">
-            <input id="guestbook-name" name="name" aria-label="Tên của bạn" placeholder="Nhập tên*" maxlength="100" required />
-            <textarea name="message" aria-label="Lời chúc" placeholder="Nhập lời chúc*" maxlength="1000" required></textarea>
+            <input id="guestbook-name" name="name" aria-label="Tên của bạn" placeholder="Vui lòng nhập tên của bạn*" maxlength="100" required />
+            <textarea name="message" aria-label="Lời chúc" placeholder="Vui lòng nhập lời chúc ở đây nhé*" maxlength="1000" required></textarea>
             <div class="guestbook-form-actions">
               <span class="guestbook-flourish" aria-hidden="true">✧</span>
               <button type="submit">Gửi lời chúc</button>
@@ -4577,6 +4591,7 @@
         [".landing-invite", "You are invited"],
         [".landing-open-label", "Open invitation"],
         [".cover-date", "Saturday · January 23 · 2027"],
+        [".cover-invite", "We warmly invite you"],
         [".cover-album-link", "WRITE YOUR WISHES"],
         ["#details .heading", "Wedding Ceremony"],
         [".parent-family:first-child", "Mr. and Mrs.<br /><strong>Lê Hồng Tin</strong><strong>Hồ Thị Lợi</strong><span class=\"family-address\">112 Thăng Long, Hòa Cường, Đà Nẵng</span>"],
