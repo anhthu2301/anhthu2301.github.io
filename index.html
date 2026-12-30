@@ -581,6 +581,7 @@
         -webkit-appearance: none;
         background: transparent;
         cursor: pointer;
+        touch-action: none;
         writing-mode: vertical-lr;
         direction: rtl;
       }
@@ -624,6 +625,37 @@
         border-radius: 50%;
         background: #fff;
         box-shadow: 0 1px 5px rgba(0, 0, 0, 0.28);
+      }
+
+      @media (max-width: 700px) {
+        .music-volume-controls {
+          width: 46px;
+          min-height: 76px;
+        }
+
+        .music-volume-range {
+          width: 28px;
+          height: 76px;
+          writing-mode: vertical-lr;
+          direction: rtl;
+        }
+
+        .music-volume-range::-webkit-slider-runnable-track {
+          width: 6px;
+          height: 76px;
+          background: linear-gradient(to top, #fff 0 var(--music-volume-progress, 70%), transparent var(--music-volume-progress, 70%) 100%);
+        }
+
+        .music-volume-range::-webkit-slider-thumb {
+          margin-top: 0;
+          margin-left: -4px;
+        }
+
+        .music-volume-range::-moz-range-track {
+          width: 6px;
+          height: 76px;
+          background: linear-gradient(to top, #fff 0 var(--music-volume-progress, 70%), transparent var(--music-volume-progress, 70%) 100%);
+        }
       }
 
       .music-toggle:hover {
@@ -1085,6 +1117,50 @@
         justify-content: center;
         gap: 12px;
         margin-top: 12px;
+      }
+
+      .scroll-cue {
+        display: inline-flex;
+        width: 21px;
+        min-height: 43px;
+        align-items: center;
+        justify-content: center;
+        color: var(--wine);
+        text-decoration: none;
+      }
+
+      .scroll-cue svg {
+        width: 21px;
+        height: 43px;
+        overflow: visible;
+      }
+
+      .scroll-cue path {
+        fill: none;
+        stroke: currentColor;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        stroke-width: 2.2;
+        animation: scroll-cue-pulse 1.8s ease-in-out infinite;
+      }
+
+      .scroll-cue path:nth-child(2) {
+        animation-delay: 160ms;
+      }
+
+      .scroll-cue path:nth-child(3) {
+        animation-delay: 320ms;
+      }
+
+      @keyframes scroll-cue-pulse {
+        0%, 100% {
+          opacity: 0.38;
+          transform: translateY(-1px);
+        }
+        50% {
+          opacity: 1;
+          transform: translateY(3px);
+        }
       }
 
       .open-button {
@@ -2291,6 +2367,7 @@
         width: min(100%, 560px);
         margin: 0 auto 56px;
         padding: 39px 58px 48px;
+        scroll-margin-top: 24px;
         border: 1px solid rgba(96, 26, 40, 0.12);
         border-radius: 12px;
         background:
@@ -3280,6 +3357,14 @@
           margin-top: 8px;
         }
 
+        .scroll-cue {
+          width: 16px;
+        }
+
+        .scroll-cue svg {
+          width: 16px;
+        }
+
         .cover-actions .open-button,
         .cover-album-link {
           min-height: 42px;
@@ -3787,7 +3872,6 @@
       #reception,
       #venue,
       #schedule,
-      #guestbook,
       .gift {
         content-visibility: auto;
         contain-intrinsic-size: auto 700px;
@@ -4008,8 +4092,22 @@
         </div>
         <h1 class="cover-names"><span>Tuấn Anh</span><span class="amp">&amp;</span><span>Hồng Thư</span></h1>
         <div class="cover-actions">
-          <button class="open-button" id="open-invitation" type="button">Xem Thiệp Mời</button>
-          <a class="cover-album-link" href="#album">XEM ẢNH CƯỚI</a>
+          <a class="scroll-cue" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
+            <svg viewBox="0 0 18 43" aria-hidden="true">
+              <path d="m4 5 5 5 5-5" />
+              <path d="m4 17 5 5 5-5" />
+              <path d="m4 29 5 5 5-5" />
+            </svg>
+          </a>
+          <button class="open-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
+          <a class="cover-album-link" id="cover-wishes" href="#guestbook-entry">VIẾT LỜI CHÚC</a>
+          <a class="scroll-cue" href="#details" aria-label="Cuộn xuống xem nội dung thiệp">
+            <svg viewBox="0 0 18 43" aria-hidden="true">
+              <path d="m4 5 5 5 5-5" />
+              <path d="m4 17 5 5 5-5" />
+              <path d="m4 29 5 5 5-5" />
+            </svg>
+          </a>
         </div>
       </header>
 
@@ -4090,7 +4188,6 @@
           <p class="reception-invitation">Trân trọng kính mời bạn đến chung vui</p>
           <div class="calendar-actions">
             <a class="text-link" id="calendar-link" href="#" download="Anh&amp;Thu_Wedding.ics">Thêm vào lịch</a>
-            <button class="outline-button" id="rsvp-open" type="button">Xác nhận tham dự</button>
           </div>
           <img class="reception-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
           <img class="reception-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
@@ -4133,10 +4230,10 @@
       </section>
 
       <section class="paper-section guestbook" id="guestbook">
-        <div class="guestbook-card">
+        <div class="guestbook-card" id="guestbook-entry">
           <h2 class="heading">Sổ lưu bút</h2>
           <form class="guestbook-form" id="guestbook-form">
-            <input name="name" aria-label="Tên của bạn" placeholder="Nhập tên*" maxlength="100" required />
+            <input id="guestbook-name" name="name" aria-label="Tên của bạn" placeholder="Nhập tên*" maxlength="100" required />
             <textarea name="message" aria-label="Lời chúc" placeholder="Nhập lời chúc*" maxlength="1000" required></textarea>
             <div class="guestbook-form-actions">
               <span class="guestbook-flourish" aria-hidden="true">✧</span>
@@ -4426,8 +4523,7 @@
         [".landing-invite", "You are invited"],
         [".landing-open-label", "Open invitation"],
         [".cover-date", "Saturday · January 23 · 2027"],
-        [".cover-actions .open-button", "View Invitation"],
-        [".cover-album-link", "VIEW WEDDING PHOTOS"],
+        [".cover-album-link", "WRITE YOUR WISHES"],
         ["#details .heading", "Wedding Ceremony"],
         [".parent-family:first-child", "Mr. and Mrs.<br /><strong>Lê Hồng Tin</strong><strong>Hồ Thị Lợi</strong><span class=\"family-address\">112 Thăng Long, Hòa Cường, Đà Nẵng</span>"],
         [".parent-family:last-child", "Mr. and Mrs.<br /><strong>Nguyễn Đức May</strong><strong>Trương Thị Chi Linh</strong><span class=\"family-address\">462 Hoàng Văn Thái, Hòa Khánh, Đà Nẵng</span>"],
@@ -5044,6 +5140,7 @@
         }
       });
       musicVolume.addEventListener("input", () => setMusicVolume(musicVolume.value));
+      musicVolume.addEventListener("change", () => setMusicVolume(musicVolume.value));
       document.addEventListener("pointermove", (event) => {
         if (event.pointerType !== "mouse" || !musicControls.classList.contains("is-volume-open")) return;
         const bounds = musicControls.getBoundingClientRect();
@@ -5156,10 +5253,6 @@
         }, transitionDuration);
       });
 
-      document.getElementById("open-invitation").addEventListener("click", () => {
-        document.getElementById("reception").scrollIntoView({ behavior: "auto", block: "start" });
-      });
-
       invitation.addEventListener("click", (event) => {
         if (!(event.target instanceof Element)) return;
         const control = event.target.closest(
@@ -5191,6 +5284,13 @@
         rsvpSuccess.hidden = true;
         updateRsvpGuestCount();
         rsvpDialog.showModal();
+      });
+      document.getElementById("cover-wishes").addEventListener("click", (event) => {
+        event.preventDefault();
+        const nameInput = document.getElementById("guestbook-name");
+        const entry = document.getElementById("guestbook-entry");
+        entry.scrollIntoView({ behavior: "instant", block: "start" });
+        nameInput.focus({ preventScroll: true });
       });
       document.getElementById("rsvp-cancel").addEventListener("click", () => {
         rsvpDialog.close();
