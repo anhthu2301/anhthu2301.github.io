@@ -4235,7 +4235,7 @@
           </div>
           <p class="reception-invitation">Trân trọng kính mời bạn đến chung vui</p>
           <div class="calendar-actions">
-            <a class="text-link" id="calendar-link" href="#" download="Anh&amp;Thu_Wedding.ics">Thêm vào lịch</a>
+            <a class="text-link" id="calendar-link" href="https://calendar.google.com/calendar/render?action=TEMPLATE">Thêm vào lịch</a>
           </div>
           <img class="reception-bouquet top-left" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
           <img class="reception-bouquet top-right" src="assets/rose-br-left.webp" alt="" aria-hidden="true" />
@@ -4772,6 +4772,7 @@
           carouselSwiper.params.a11y.prevSlideMessage = language === "en" ? "Previous slide" : "Ảnh trước";
           carouselSwiper.params.a11y.nextSlideMessage = language === "en" ? "Next slide" : "Ảnh tiếp theo";
         }
+        if (typeof updateCalendarLink === "function") updateCalendarLink();
       }
 
       const venueLocation = document.getElementById("venue-location").textContent.replace(/\s+/g, " ").trim();
@@ -4809,47 +4810,21 @@
         calendarGrid.append(cell);
       }
 
-      const formatCalendarDate = (date) =>
-        date.toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-      const escapeCalendarText = (text) =>
-        text.replace(/\\/g, "\\\\").replace(/\n/g, "\\n").replace(/,/g, "\\,").replace(/;/g, "\\;");
-      const calendarStart = formatCalendarDate(new Date("2027-01-23T11:00:00+07:00"));
-      const calendarEnd = formatCalendarDate(new Date("2027-01-23T14:00:00+07:00"));
-      function createCalendarEvent() {
-        const isEnglish = currentLanguage === "en";
-        return [
-          "BEGIN:VCALENDAR",
-          "VERSION:2.0",
-          `PRODID:-//Tuan Anh and Hong Thu//Wedding Invitation//${isEnglish ? "EN" : "VI"}`,
-          "CALSCALE:GREGORIAN",
-          "METHOD:PUBLISH",
-          "BEGIN:VEVENT",
-          "UID:tuan-anh-hong-thu-wedding-20270123@wedding-invite",
-          `DTSTAMP:${formatCalendarDate(new Date())}`,
-          `DTSTART:${calendarStart}`,
-          `DTEND:${calendarEnd}`,
-          `SUMMARY:${escapeCalendarText(isEnglish ? "Wedding of Tuấn Anh & Hồng Thư" : "Lễ cưới Tuấn Anh & Hồng Thư")}`,
-          `DESCRIPTION:${escapeCalendarText(isEnglish
-            ? "You are warmly invited to celebrate with Tuấn Anh & Hồng Thư."
-            : "Trân trọng kính mời bạn đến chung vui cùng Tuấn Anh & Hồng Thư.")}`,
-          `LOCATION:${escapeCalendarText(venueLocation)}`,
-          "END:VEVENT",
-          "END:VCALENDAR",
-          "",
-        ].join("\r\n");
-      }
       const calendarLink = document.getElementById("calendar-link");
-      calendarLink.addEventListener("click", (event) => {
-        event.preventDefault();
-        const downloadUrl = URL.createObjectURL(new Blob([createCalendarEvent()], { type: "text/calendar;charset=utf-8" }));
-        const downloadLink = document.createElement("a");
-        downloadLink.href = downloadUrl;
-        downloadLink.download = calendarLink.download;
-        document.body.append(downloadLink);
-        downloadLink.click();
-        downloadLink.remove();
-        window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 1000);
-      });
+      function updateCalendarLink() {
+        const isEnglish = currentLanguage === "en";
+        const calendarUrl = new URL("https://calendar.google.com/calendar/render");
+        calendarUrl.searchParams.set("action", "TEMPLATE");
+        calendarUrl.searchParams.set("text", isEnglish ? "Wedding of Tuấn Anh & Hồng Thư" : "Lễ cưới Tuấn Anh & Hồng Thư");
+        calendarUrl.searchParams.set("dates", "20270123T110000/20270123T140000");
+        calendarUrl.searchParams.set("ctz", "Asia/Ho_Chi_Minh");
+        calendarUrl.searchParams.set("details", isEnglish
+          ? "You are warmly invited to celebrate with Tuấn Anh & Hồng Thư."
+          : "Trân trọng kính mời bạn đến chung vui cùng Tuấn Anh & Hồng Thư.");
+        calendarUrl.searchParams.set("location", venueLocation);
+        calendarLink.href = calendarUrl.href;
+      }
+      updateCalendarLink();
 
       const photoNumbers = Array.from({ length: 30 }, (_, index) => index + 1);
       const photos = photoNumbers.map((photoNumber) => {
